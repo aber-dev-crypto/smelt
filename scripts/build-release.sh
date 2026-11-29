@@ -76,5 +76,11 @@ done
     sha256sum smelt_*.tar.gz smelt_*.zip > checksums.txt
 )
 
+echo "[build-release] building browser WASM (web/wwwroot/wasm/smelt.wasm)..."
+mkdir -p "${ROOT_DIR}/web/wwwroot/wasm"
+GOOS=js GOARCH=wasm "$GO_BIN" build -trimpath -ldflags="-s -w" \
+    -o "${ROOT_DIR}/web/wwwroot/wasm/smelt.wasm" "${ROOT_DIR}/cmd/smelt-wasm"
+cp "$("$GO_BIN" env GOROOT)/lib/wasm/wasm_exec.js" "${ROOT_DIR}/web/wwwroot/wasm/wasm_exec.js"
+
 echo "[build-release] ready in ${DIST_DIR}:"
 ls -lh "$REL_DIR"

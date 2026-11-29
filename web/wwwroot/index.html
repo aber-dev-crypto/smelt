@@ -111,23 +111,40 @@ section{position:relative;padding:120px 0;border-top:1px solid var(--faint)}
 .onyx-card .go{display:inline-block;margin-top:12px;font-size:12px;color:var(--gno-hot);font-weight:700}
 
 /* ---------- playground controls ---------- */
-.pg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.pg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;align-items:center}
 .pg-tab{font:700 12px var(--mono);padding:8px 13px;border:1px solid var(--faint);background:var(--bg2);color:var(--dim);cursor:pointer;text-transform:none;letter-spacing:.02em}
 .pg-tab:hover{border-color:var(--gno);color:var(--ink)}
 .pg-tab.on{border-color:var(--gno-hot);background:rgba(143,245,210,.12);color:var(--gno-hot)}
-.pg-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;border:1px solid var(--faint);background:var(--bg2);font-size:12px}
+.pg-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding:10px 14px;border:1px solid var(--faint);background:var(--bg2);font-size:12px}
+.pg-opts{display:flex;flex-wrap:wrap;gap:16px;align-items:center;color:var(--ink)}
+.pg-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.pg-opts input[type=checkbox]{accent-color:var(--gno-hot);width:14px;height:14px;cursor:pointer}
+.pg-run-wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pg-run{font:700 12px var(--mono);padding:8px 16px;border:1px solid var(--gno-hot);background:var(--gno-hot);color:#000;cursor:pointer;text-transform:uppercase;letter-spacing:.08em;box-shadow:0 0 18px rgba(143,245,210,.35)}
+.pg-run:hover{filter:brightness(1.1)}
+.pg-run:disabled{opacity:.55;cursor:wait}
+.pg-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding:10px 14px;border:1px solid var(--faint);background:var(--bg2);font-size:12px}
 .pg-meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--dim)}
 .pg-meta b{color:var(--gno-hot)}.pg-meta .w{color:var(--warn)}.pg-meta .s{color:var(--sol)}
 .pg-live{color:var(--gno-hot);text-decoration:none;border:1px solid var(--gno);padding:3px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .pg-live:hover{background:var(--gno-hot);color:#000}
 
 /* ---------- transpile split ---------- */
-.split{display:grid;grid-template-columns:1fr 64px 1fr;margin-top:14px;border:1px solid var(--faint);position:relative;background:var(--bg2)}
-.pane{position:relative;overflow:hidden}
-.pane .t{display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--faint);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
-.pane pre{padding:16px 14px;font-size:13px;line-height:1.65;min-height:470px;white-space:pre}
-.pane.sol pre{font-family:var(--solmono);color:#cfc4ff}
+.split{display:grid;grid-template-columns:1fr 56px 1fr;margin-top:12px;border:1px solid var(--faint);position:relative;background:var(--bg2)}
+.pane{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.pane .t{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--faint);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.pane pre{padding:16px 14px;font-size:12.5px;line-height:1.62;height:500px;overflow:auto;white-space:pre;margin:0}
+.pane.sol textarea{width:100%;height:500px;padding:16px 14px;background:transparent;border:0;outline:0;resize:vertical;font:12.5px/1.62 var(--solmono);color:#d7ceff;caret-color:var(--gno-hot);tab-size:4;white-space:pre;overflow:auto}
+.pane.sol textarea:focus{box-shadow:inset 2px 0 var(--sol)}
 .pane.gno pre{color:var(--ink)}
+.pane.gno pre.err{color:var(--err);white-space:pre-wrap;word-break:break-word}
+.out-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px 10px;border-bottom:1px solid var(--faint);background:rgba(5,6,5,.55);align-items:center}
+.out-tab{font:500 11px var(--mono);padding:3px 9px;border:1px solid transparent;background:transparent;color:var(--dim);cursor:pointer}
+.out-tab:hover{color:var(--ink)}
+.out-tab.on{border-color:var(--gno);color:var(--gno-hot);background:rgba(143,245,210,.08)}
+.out-actions{margin-left:auto;display:flex;gap:6px}
+.out-btn{font:700 10px var(--mono);padding:3px 8px;border:1px solid var(--faint);background:transparent;color:var(--dim);cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+.out-btn:hover{border-color:var(--gno-hot);color:var(--gno-hot)}
 .mid{border-left:1px solid var(--faint);border-right:1px solid var(--faint);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:10px;color:var(--dim);writing-mode:vertical-rl;letter-spacing:.3em}
 .mid .arrow{writing-mode:horizontal-tb;color:var(--gno-hot);font-size:18px;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.25}}
@@ -328,22 +345,47 @@ header.bar .ghl i{font-style:normal;color:var(--dim)}header.bar .ghl:hover i{col
 
 <section id="transpile">
   <div class="wrap">
-    <h2 class="h"><small>[01] // interactive playground</small><span id="pgtitle">Counter.sol → counter.gno</span></h2>
-    <p class="sub">Pick a real Solidity contract from Smelt's test corpus to inspect its <span style="color:var(--sol)">smelt analyze</span> report and byte-accurate Gno 1.17 output across strict, idiomatic, C3 inheritance, and surgical AI modes.</p>
+    <h2 class="h"><small>[01] // live browser compiler (wasm)</small><span id="pgtitle">Edit Solidity → Compile to Gno live</span></h2>
+    <p class="sub">Zero installs, zero backend. Edit any preset or paste your own <span style="color:var(--sol)">Solidity 0.8.x</span> contract (even importing <span style="color:var(--sol)">@openzeppelin</span> or <span style="color:var(--sol)">@prb/math</span>) — official <span style="color:var(--gno-hot)">solc-js + smelt.wasm</span> compile it right inside your browser.</p>
     <div class="pg-tabs" id="pgtabs">
-      <button class="pg-tab on" data-k="counter">Counter.sol · strict</button>
-      <button class="pg-tab" data-k="grc20">SimpleERC20.sol · --idiomatic</button>
-      <button class="pg-tab" data-k="disperse">BatchDisperse.sol · --ai=assist</button>
-      <button class="pg-tab" data-k="vault">OwnedVault.sol · C3 inherit</button>
+      <button class="pg-tab on" data-k="counter">Counter.sol</button>
+      <button class="pg-tab" data-k="grc20">SimpleERC20.sol</button>
+      <button class="pg-tab" data-k="vault">OwnedVault.sol (C3)</button>
+      <button class="pg-tab" data-k="defi">DeFiVault.sol (OZ + PRBMath)</button>
+      <button class="pg-tab" data-k="yul">InlineAssembly.sol (Hole)</button>
+    </div>
+    <div class="pg-controls">
+      <div class="pg-opts">
+        <label title="Convert ERC-20 -> native p/nt/grc20/v0 + Ownable + live Markdown Render()"><input type="checkbox" id="optIdiomatic"> <code>--idiomatic</code></label>
+        <label title="Import shared on-chain gno.land/p/nym-smelt001/solrt instead of embedding solrt_gen.gno"><input type="checkbox" id="optShared" checked> <code>--runtime-import=p/nym-smelt001/solrt</code></label>
+      </div>
+      <div class="pg-run-wrap">
+        <button class="pg-run" id="runWasm">▶ smelt (live wasm)</button>
+        <a class="pg-live" id="pglive" href="https://onyx.testnets.gno.land/r/nym-smelt001/portbook" target="_blank" rel="noopener">open portbook (onyx) ↗</a>
+      </div>
     </div>
     <div class="pg-bar">
-      <div class="pg-meta" id="pgmeta"></div>
-      <a class="pg-live" id="pglive" href="https://onyx.testnets.gno.land/r/nym-smelt001/portbook" target="_blank" rel="noopener">view live on onyx ↗</a>
+      <div class="pg-meta" id="pgmeta"><span>engine: <b>solc 0.8.28 + smelt.wasm</b></span><span>shortcut: <span class="s">Ctrl+Enter</span></span></div>
+      <span id="wasmStatus" style="color:var(--dim);font-size:11px">click ▶ smelt or edit code to compile live</span>
     </div>
     <div class="split" id="split">
-      <div class="pane sol"><div class="t"><span id="solhdr">● contracts/Counter.sol</span><span id="solver">solidity ^0.8.20</span></div><pre id="solcode"></pre><div class="beam" id="beamL"></div></div>
+      <div class="pane sol">
+        <div class="t"><span id="solhdr">● Counter.sol (editable)</span><span id="solver">solidity ^0.8.20</span></div>
+        <textarea id="soledit" spellcheck="false" autocomplete="off" aria-label="Solidity source code editor"></textarea>
+        <div class="beam" id="beamL"></div>
+      </div>
       <div class="mid"><span class="arrow">▶</span><span id="midcmd">smelt convert</span></div>
-      <div class="pane gno"><div class="t"><span id="gnohdr">● r/counter/counter.gno</span><span id="gstat">waiting…</span></div><pre id="gnocode"></pre><div class="beam" id="beamR"></div></div>
+      <div class="pane gno">
+        <div class="t"><span id="gnohdr">● output</span><span id="gstat">ready</span></div>
+        <div class="out-tabs" id="outtabs">
+          <div class="out-actions">
+            <button class="out-btn" id="copyOut">copy</button>
+            <button class="out-btn" id="dlOut">download</button>
+          </div>
+        </div>
+        <pre id="gnocode"></pre>
+        <div class="beam" id="beamR"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -554,14 +596,10 @@ const pairs=[['uint256','solrt.U256'],['mapping(address=>uint)','avl.Tree'],['ms
 const tk=pairs.map(([a,b])=>`<i>${a}</i> <b>→</b> ${b}`).join('   ///   ');
 $('#tk').innerHTML=tk+'   ///   '+tk+'   ///   ';
 
-/* ---------------- interactive multi-contract playground ---------------- */
+/* ---------------- live WASM browser compiler playground ---------------- */
 const PRESETS={
  counter:{
-  title:'Counter.sol → counter.gno',
-  solHdr:'● testdata/contracts/Counter.sol', solVer:'solidity ^0.8.20',
-  gnoHdr:'● r/counter/counter.gno', cmd:'smelt convert',
-  meta:'<span>deterministic: <b>100.0%</b> (3/3)</span><span>warns: <b>0</b></span><span>holes: <b>0</b></span><span>mode: <span class="s">strict (--ai=off)</span></span>',
-  stat:'✓ deterministic · 0 holes · gno test PASS',
+  file:'Counter.sol', idiomatic:false,
   live:'https://onyx.testnets.gno.land/r/nym-smelt001/portbook', liveLabel:'open portbook (onyx) ↗',
   sol:`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -585,34 +623,35 @@ contract Counter {
         return count;
     }
 }`,
-  gno:`// Code generated by smelt (Solidity -> Gno).
+  preview:`// Code generated by smelt (Solidity -> Gno). Source: Counter.sol
 package counter
 
-import "chain"
+import (
+	"chain"
+	"gno.land/p/nym-smelt001/solrt"
+)
 
 var count uint64
 
 func Increment(cur realm) {
-	count = SafeAddU64(count, 1)
+	count = solrt.SafeAddU64(count, 1)
 	chain.Emit("Incremented",
 		"caller", string(cur.Previous().Address()),
-		"newCount", FormatU64(count))
+		"newCount", solrt.FormatU64(count))
 }
 
 func Decrement(cur realm) {
-	Require((count > 0), "Counter: underflow")
-	count = SafeSubU64(count, 1)
+	solrt.Require((count > 0), "Counter: underflow")
+	count = solrt.SafeSubU64(count, 1)
 }
 
 func Get() uint64 { return count }
-func Count() uint64 { return count }`
+func Count() uint64 { return count }
+
+// Tip: edit the Solidity on the left and click "▶ SMELT (LIVE WASM)"!`
  },
  grc20:{
-  title:'SimpleERC20.sol → native GRC-20',
-  solHdr:'● testdata/contracts/SimpleERC20.sol', solVer:'solidity ^0.8.20',
-  gnoHdr:'● r/nym-smelt001/demo_grc20', cmd:'smelt convert --idiomatic',
-  meta:'<span>deterministic: <b>100.0%</b> (7/7)</span><span>standard: <span class="s">ERC-20 → GRC-20 + Ownable</span></span><span>warns: <span class="w">1</span></span><span>holes: <b>0</b></span>',
-  stat:'✓ native p/nt/grc20/v0 · live on onyx-1',
+  file:'SimpleERC20.sol', idiomatic:true,
   live:'https://onyx.testnets.gno.land/r/nym-smelt001/demo_grc20', liveLabel:'claim $SMLT on onyx ↗',
   sol:`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -620,135 +659,80 @@ pragma solidity ^0.8.20;
 contract SimpleERC20 {
     string public name;
     string public symbol;
-    uint8 public constant decimals = 18;
+    uint8 public decimals = 18;
+    uint256 public totalSupply;
     address public owner;
+
     mapping(address => uint256) public balanceOf;
     mapping(address => mapping(address => uint256)) public allowance;
 
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Approval(address indexed owner, address indexed spender, uint256 value);
+
     modifier onlyOwner() {
-        require(msg.sender == owner, "not owner");
+        require(msg.sender == owner, "SimpleERC20: caller is not owner");
         _;
     }
 
-    constructor(string memory n, string memory s, uint256 supply) {
-        name = n; symbol = s; owner = msg.sender;
-        balanceOf[msg.sender] = supply;
+    constructor(string memory _name, string memory _symbol, uint256 initialSupply) {
+        name = _name;
+        symbol = _symbol;
+        owner = msg.sender;
+        _mint(msg.sender, initialSupply);
     }
 
-    function transfer(address to, uint256 amt) external returns (bool) {
-        require(balanceOf[msg.sender] >= amt, "insufficient");
-        balanceOf[msg.sender] -= amt;
-        balanceOf[to] += amt;
+    function transfer(address to, uint256 amount) external returns (bool) {
+        _transfer(msg.sender, to, amount);
         return true;
     }
 
-    function mint(address to, uint256 amt) external onlyOwner {
-        balanceOf[to] += amt;
+    function approve(address spender, uint256 amount) external returns (bool) {
+        allowance[msg.sender][spender] = amount;
+        emit Approval(msg.sender, spender, amount);
+        return true;
     }
-}`,
-  gno:`// Code generated by smelt (--idiomatic: ERC-20 -> GRC-20).
-package demo_grc20
 
-import (
-	"gno.land/p/nt/grc20/v0"
-	"gno.land/p/nt/ownable/v0"
-)
-
-var (
-	Token   *grc20.Token
-	ledger  *grc20.PrivateLedger
-	Ownable *ownable.Ownable
-)
-
-func Transfer(cur realm, to address, amount int64) bool {
-	checkErr(ledger.Transfer(cur.Previous().Address(), to, amount))
-	return true
-}
-
-func Approve(cur realm, spender address, amount int64) bool {
-	checkErr(ledger.Approve(cur.Previous().Address(), spender, amount))
-	return true
-}
-
-func Mint(cur realm, to address, amount int64) {
-	Ownable.AssertOwnedBy(cur.Previous().Address())
-	checkErr(ledger.Mint(to, amount))
-}
-
-func Render(path string) string {
-	return Token.RenderHome()
-}`
- },
- disperse:{
-  title:'BatchDisperse.sol → disperse.gno',
-  solHdr:'● example-sol/cryptobatch.disperse.sol', solVer:'solidity 0.8.19 · Yul',
-  gnoHdr:'● r/nym-smelt001/disperse', cmd:'smelt convert --ai=assist',
-  meta:'<span>holes: <span class="w">Yul assembly</span> → resolved &amp; verified</span><span>lockfile: <b>smelt.lock</b></span><span>runtime: <span class="s">p/nym-smelt001/solrt</span></span>',
-  stat:'✓ smelt.lock verified · live on onyx-1',
-  live:'https://onyx.testnets.gno.land/r/nym-smelt001/disperse', liveLabel:'try disperse on onyx ↗',
-  sol:`pragma solidity 0.8.19;
-
-contract BatchDisperse {
-    error LengthMismatch();
-    error ValueMismatch();
-
-    function disperseNative(
-        address[] calldata recipients,
-        uint256[] calldata amounts
-    ) external payable {
-        assembly ("memory-safe") {
-            if iszero(eq(recipients.length, amounts.length)) {
-                mstore(0x00, 0xff633a38)
-                revert(0x1c, 0x04)
-            }
-            // loop calldata & send msg.value
-            for {} lt(r, end) {} {
-                let ok := call(gas(), calldataload(r), amt, 0, 0, 0, 0)
-                if iszero(ok) { revert(0, 0) }
-            }
-        }
+    function transferFrom(address from, address to, uint256 amount) external returns (bool) {
+        uint256 allowed = allowance[from][msg.sender];
+        require(allowed >= amount, "SimpleERC20: insufficient allowance");
+        allowance[from][msg.sender] = allowed - amount;
+        _transfer(from, to, amount);
+        return true;
     }
-}`,
-  gno:`// Code generated by smelt (--runtime-import=gno.land/p/nym-smelt001/solrt)
-package disperse
 
-import (
-	"chain"
-	"chain/banker"
-	"chain/runtime/unsafe"
-	"gno.land/p/nym-smelt001/solrt"
-)
+    function mint(address to, uint256 amount) external onlyOwner {
+        _mint(to, amount);
+    }
 
-func DisperseNative(cur realm, recipients []address, amounts []solrt.U256) {
-	// BEGIN smelt-ai hole=53aa58c0cda8 source=lock
-	solrt.Require(len(recipients) == len(amounts), "LengthMismatch")
-	total := solrt.U256Zero()
-	b := banker.NewBanker(banker.BankerTypeOriginSend, cur)
-	sent := solrt.U256FromU64(uint64(unsafe.OriginSend().AmountOf("ugnot")))
-	for i := 0; i < len(recipients); i++ {
-		total = total.Add(amounts[i])
-	}
-	solrt.Require(total.Eq(sent), "ValueMismatch")
-	for i := 0; i < len(recipients); i++ {
-		amt := int64(amounts[i].Uint64())
-		b.SendCoins(cur.Address(), recipients[i],
-			chain.NewCoins(chain.NewCoin("ugnot", amt)))
-	}
-	// END smelt-ai hole=53aa58c0cda8
+    function _transfer(address from, address to, uint256 amount) internal {
+        require(to != address(0), "SimpleERC20: zero address");
+        require(balanceOf[from] >= amount, "SimpleERC20: insufficient balance");
+        balanceOf[from] -= amount;
+        balanceOf[to] += amount;
+        emit Transfer(from, to, amount);
+    }
+
+    function _mint(address to, uint256 amount) internal {
+        require(to != address(0), "SimpleERC20: zero address");
+        totalSupply += amount;
+        balanceOf[to] += amount;
+        emit Transfer(address(0), to, amount);
+    }
 }`
  },
  vault:{
-  title:'OwnedVault.sol → ownedvault.gno',
-  solHdr:'● testdata/contracts/OwnedVault.sol', solVer:'solidity ^0.8.20 · C3',
-  gnoHdr:'● r/ownedvault/ownedvault.gno', cmd:'smelt convert --verify',
-  meta:'<span>deterministic: <b>100.0%</b> (C3 + base ctors)</span><span>guard: <span class="s">anti-front-running deployer Init</span></span><span>holes: <b>0</b></span>',
-  stat:'✓ C3 flattened · base ctors chained',
+  file:'OwnedVault.sol', idiomatic:true,
   live:'https://onyx.testnets.gno.land/p/nym-smelt001/solrt', liveLabel:'inspect solrt on onyx ↗',
-  sol:`pragma solidity ^0.8.20;
+  sol:`// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
 
 abstract contract Owned {
     address public owner;
-    constructor() { owner = msg.sender; }
+
+    constructor() {
+        owner = msg.sender;
+    }
+
     modifier onlyOwner() {
         require(msg.sender == owner, "Owned: not owner");
         _;
@@ -757,118 +741,262 @@ abstract contract Owned {
 
 abstract contract Tagged {
     string public tag;
-    constructor(string memory _tag) { tag = _tag; }
+
+    constructor(string memory _tag) {
+        tag = _tag;
+    }
 }
 
 contract OwnedVault is Owned, Tagged {
     uint256 public cap;
-    constructor(uint256 c) Tagged("vault-v1") { cap = c; }
+
+    constructor(uint256 c) Tagged("vault-v1") {
+        cap = c;
+    }
+
     function setCap(uint256 newCap) external onlyOwner {
         cap = newCap;
     }
-}`,
-  gno:`// Code generated by smelt (Solidity -> Gno).
-package ownedvault
+}`
+ },
+ defi:{
+  file:'DeFiVault.sol', idiomatic:false,
+  live:'https://onyx.testnets.gno.land/p/nym-smelt001/solrt', liveLabel:'inspect solrt on onyx ↗',
+  sol:`// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
 
-var (
-	owner       address
-	tag         string
-	cap         U256
-	deployer    address
-	initialized bool
-)
+import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import "@prb/math/contracts/PRBMath.sol";
 
-func init(cur realm) { deployer = cur.Previous().Address() }
+contract DeFiVault is ReentrancyGuard {
+    address public owner;
+    uint256 public totalDeposits;
+    uint128 public feeBps;
+    mapping(address => uint256) public balances;
 
-// Init chains Owned() -> Tagged("vault-v1") -> OwnedVault(c)
-func Init(cur realm, c U256) {
-	Require(cur.Previous().Address() == deployer, "only deployer")
-	Require(!initialized, "already initialized")
-	initialized = true
-	owner = cur.Previous().Address()
-	tag = "vault-v1"
-	cap = c
-}
+    event Deposited(address indexed user, uint256 netAmount, uint256 fee);
 
-func SetCap(cur realm, newCap U256) {
-	Require((cur.Previous().Address() == owner), "Owned: not owner")
-	cap = newCap
+    constructor(uint128 _feeBps) {
+        require(_feeBps <= 1000, "fee too high");
+        owner = msg.sender;
+        feeBps = _feeBps;
+    }
+
+    function deposit(uint256 rawAmount) external nonReentrant {
+        require(rawAmount > 0, "zero deposit");
+        uint256 fee = PRBMath.mulDiv(rawAmount, uint256(feeBps), 10000);
+        uint256 net = rawAmount - fee;
+        balances[msg.sender] += net;
+        totalDeposits += net;
+        emit Deposited(msg.sender, net, fee);
+    }
+}`
+ },
+ yul:{
+  file:'InlineAssembly.sol', idiomatic:false,
+  live:'https://onyx.testnets.gno.land/r/nym-smelt001/disperse', liveLabel:'try disperse on onyx ↗',
+  sol:`// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract InlineAssembly {
+    uint256 public value;
+
+    function setSafe(uint256 v) external {
+        value = v;
+    }
+
+    // Inline Yul has no 1:1 Gno equivalent -> isolated as a safe Hole stub
+    function getChainIdAsm() external view returns (uint256 id) {
+        assembly {
+            id := chainid()
+        }
+    }
 }`
  }
 };
 
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
-function hl(line,kind){
-  let s=esc(line);
-  if(/^\s*\/\//.test(line))return `<span class="c">${s}</span>`;
-  s=s.replace(/("[^"]*")/g,'<span class="st">$1</span>');
-  const kw=kind==='sol'?/\b(pragma|solidity|abstract|contract|is|uint64|uint256|uint8|string|memory|calldata|public|constant|event|error|address|indexed|mapping|modifier|constructor|function|external|payable|assembly|emit|require|revert|view|returns|return|for|if|let)\b/g
-                       :/\b(package|import|var|uint64|int64|string|address|bool|func|realm|cur|if|for|panic|return|true|false)\b/g;
-  s=s.replace(kw,`<span class="${kind==='sol'?'k':'kg'}">$1</span>`);
-  s=s.replace(/\b(\d+)\b/g,'<span class="n">$1</span>');
-  return s;
+function hlGno(code){
+  return code.split('\n').map((line,i)=>{
+    let s=esc(line);
+    if(/^\s*\/\//.test(line)){
+      s=`<span class="c">${s}</span>`;
+    }else{
+      s=s.replace(/("[^"]*")/g,'<span class="st">$1</span>');
+      s=s.replace(/\b(package|import|var|const|type|struct|uint8|uint16|uint32|uint64|int8|int16|int32|int64|int|string|address|bool|func|realm|cur|if|else|for|range|switch|case|default|panic|return|true|false|nil)\b/g,'<span class="kg">$1</span>');
+      s=s.replace(/\b(\d+)\b/g,'<span class="n">$1</span>');
+    }
+    return `<div><span class="ln">${i+1}</span>${s}</div>`;
+  }).join('');
 }
-const SCR='!<>-_\\/[]{}—=+*^?#01';
-function scramble(el,html,plain,dur=220){
-  return new Promise(res=>{
-    const start=performance.now();
-    (function step(){
-      const p=Math.min(1,Math.max(0,(performance.now()-start)/dur));
-      const k=Math.floor(plain.length*p);
-      if(p<1){
-        let s='';for(let i=k;i<plain.length;i++)s+=plain[i]===' '||plain[i]==='\t'?plain[i]:SCR[(Math.random()*SCR.length)|0];
-        el.innerHTML=esc(plain.slice(0,k))+`<span style="color:var(--sol)">${esc(s)}</span>`;requestAnimationFrame(step);
-      }else{el.innerHTML=html;res()}
-    })();
+
+let worker=null, reqId=0, activePreset='counter', currentFiles=[], activeFileIdx=0, isCompiling=false;
+const pending=new Map();
+
+function ensureWorker(){
+  if(worker) return worker;
+  worker=new Worker('/wasm/solc-worker.js');
+  worker.onmessage=(ev)=>{
+    const m=ev.data||{};
+    if(m.type==='status'){
+      $('#wasmStatus').textContent=m.message;
+      $('#gstat').textContent=m.message;
+    }else if(m.type==='result'){
+      const resolve=pending.get(m.id);
+      if(resolve){pending.delete(m.id);resolve(m);}
+    }else if(m.type==='fatal'){
+      $('#wasmStatus').textContent='wasm error: '+m.error;
+    }
+  };
+  worker.onerror=(err)=>{
+    $('#wasmStatus').textContent='worker error: '+(err.message||'failed to load');
+    pending.forEach(r=>r({error:'Worker failed to load'}));
+    pending.clear();
+  };
+  return worker;
+}
+
+function renderOutputTabs(){
+  const bar=$('#outtabs');
+  const actions=bar.querySelector('.out-actions');
+  bar.querySelectorAll('.out-tab').forEach(el=>el.remove());
+  currentFiles.forEach((f,idx)=>{
+    const b=document.createElement('button');
+    b.className='out-tab'+(idx===activeFileIdx?' on':'');
+    b.textContent=f.path;
+    b.onclick=()=>{activeFileIdx=idx;showActiveFile();};
+    bar.insertBefore(b,actions);
   });
+  showActiveFile();
 }
-let activeKey='counter',runSeq=0,startedOnce=false;
-async function loadPreset(key,animate){
-  activeKey=key;
-  const seq=++runSeq, P=PRESETS[key];
-  document.querySelectorAll('.pg-tab').forEach(b=>b.classList.toggle('on',b.dataset.k===key));
-  $('#pgtitle').textContent=P.title;
-  $('#solhdr').textContent=P.solHdr;
-  $('#solver').textContent=P.solVer;
-  $('#gnohdr').textContent=P.gnoHdr;
-  $('#midcmd').textContent=P.cmd;
-  $('#pgmeta').innerHTML=P.meta;
-  $('#pglive').href=P.live;
-  $('#pglive').textContent=P.liveLabel;
 
-  const solL=P.sol.split('\n'), gnoL=P.gno.split('\n');
-  const pre=$('#solcode'), gpre=$('#gnocode');
-  pre.innerHTML=solL.map((l,i)=>`<div data-i="${i}"><span class="ln">${i+1}</span>${hl(l,'sol')}</div>`).join('');
+function showActiveFile(){
+  const pre=$('#gnocode');
+  pre.classList.remove('err');
+  $('#outtabs').querySelectorAll('.out-tab').forEach((b,i)=>b.classList.toggle('on',i===activeFileIdx));
+  const f=currentFiles[activeFileIdx];
+  if(!f){pre.textContent='';return;}
+  $('#gnohdr').textContent='● '+f.path;
+  if(f.path.endsWith('.gno')) pre.innerHTML=hlGno(f.content);
+  else pre.textContent=f.content;
+}
 
-  if(!animate||reduce){
-    gpre.innerHTML=gnoL.map((l,i)=>`<div data-i="${i}"><span class="ln">${i+1}</span><span class="g">${hl(l,'gno')}</span></div>`).join('');
-    $('#gstat').innerHTML=`<span style="color:var(--gno-hot)">${P.stat}</span>`;
+async function compileLive(){
+  if(isCompiling) return;
+  isCompiling=true;
+  const btn=$('#runWasm');
+  btn.disabled=true;
+  btn.textContent='refining…';
+  const idiomatic=$('#optIdiomatic').checked;
+  const sharedRuntime=$('#optShared').checked;
+  $('#midcmd').textContent=idiomatic?'smelt convert --idiomatic':'smelt convert';
+
+  const id=++reqId;
+  const w=ensureWorker();
+  const res=await new Promise((resolve)=>{
+    pending.set(id,resolve);
+    w.postMessage({
+      type:'compile',
+      id,
+      filename:PRESETS[activePreset]?PRESETS[activePreset].file:'Custom.sol',
+      source:$('#soledit').value,
+      opts:{idiomatic,sharedRuntime,modulePrefix:'gno.land/r/nym-smelt001'}
+    });
+  });
+
+  isCompiling=false;
+  btn.disabled=false;
+  btn.textContent='▶ smelt (live wasm)';
+
+  const pre=$('#gnocode');
+  if(res.error && (!res.files || res.files.length===0)){
+    pre.classList.add('err');
+    pre.textContent=res.error;
+    $('#gstat').innerHTML='<span style="color:var(--err)">✗ compile error</span>';
+    $('#wasmStatus').textContent='fix Solidity syntax & retry';
     return;
   }
 
-  gpre.innerHTML=gnoL.map((l,i)=>`<div data-i="${i}"><span class="ln">${i+1}</span><span class="g"></span></div>`).join('');
-  const bl=$('#beamL'), br=$('#beamR');
-  const lineH=pre.children[0].getBoundingClientRect().height||21, top0=pre.offsetTop+16;
-  $('#gstat').textContent='refining…';
-  bl.style.opacity=1;
-  for(let i=0;i<solL.length;i++){
-    if(seq!==runSeq){bl.style.opacity=0;return}
-    bl.style.top=(top0+i*lineH)+'px';pre.children[i].classList.add('hl');await sleep(16);pre.children[i].classList.remove('hl');
+  const files=(res.files||[]).slice();
+  // Sort primary .gno realm file first, then gnomod.toml, then tests, then analyze report
+  files.sort((a,b)=>{
+    const score=(p)=>p==='solrt_gen.gno'?4:p.endsWith('_test.gno')?3:p==='gnomod.toml'?2:p.endsWith('.gno')?0:1;
+    return score(a.path)-score(b.path);
+  });
+  if(res.reportText){
+    files.push({path:'analyze.txt',content:res.reportText});
   }
-  bl.style.opacity=0; br.style.opacity=1;
-  const gk=gpre.children;
-  for(let i=0;i<gnoL.length;i++){
-    if(seq!==runSeq){br.style.opacity=0;return}
-    br.style.top=(top0+i*lineH)+'px';gk[i].classList.add('hl');
-    await scramble(gk[i].querySelector('.g'),hl(gnoL[i],'gno'),gnoL[i],gnoL[i].length?90:8);
-    gk[i].classList.remove('hl');
+  currentFiles=files;
+  activeFileIdx=0;
+  renderOutputTabs();
+
+  const rep=res.report;
+  if(rep){
+    const pct=(rep.deterministic_pct||0).toFixed(1);
+    const stds=(rep.detected_standards&&rep.detected_standards.length)?`<span>standards: <span class="s">${esc(rep.detected_standards.join(', '))}</span></span>`:'';
+    $('#pgmeta').innerHTML=
+      `<span>deterministic: <b>${pct}%</b> (${rep.clean_functions}/${rep.total_functions})</span>`+
+      `<span>warns: <span class="${rep.warn_count?'w':''}"><b>${rep.warn_count}</b></span></span>`+
+      `<span>holes: <span class="${rep.hole_count?'w':''}"><b>${rep.hole_count}</b></span></span>`+
+      stds;
   }
-  br.style.opacity=0;
-  $('#gstat').innerHTML=`<span style="color:var(--gno-hot)">${P.stat}</span>`;
+  $('#gstat').innerHTML=`<span style="color:var(--gno-hot)">✓ live wasm · ${res.elapsedMs||0}ms · ${files.length-1} files</span>`;
+  $('#wasmStatus').textContent='compiled 100% locally in your browser (solc 0.8.28 + smelt.wasm)';
 }
-loadPreset('counter',false);
-document.querySelectorAll('.pg-tab').forEach(b=>b.addEventListener('click',()=>loadPreset(b.dataset.k,true)));
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!startedOnce){startedOnce=true;loadPreset(activeKey,true)}}),{threshold:.3}).observe($('#split'));
+
+function selectPreset(key,autoCompile){
+  activePreset=key;
+  const P=PRESETS[key];
+  document.querySelectorAll('.pg-tab').forEach(b=>b.classList.toggle('on',b.dataset.k===key));
+  $('#soledit').value=P.sol;
+  $('#solhdr').textContent='● '+P.file+' (editable)';
+  $('#optIdiomatic').checked=!!P.idiomatic;
+  $('#pglive').href=P.live;
+  $('#pglive').textContent=P.liveLabel;
+  if(autoCompile){
+    compileLive();
+  }else if(P.preview){
+    currentFiles=[{path:'counter.gno',content:P.preview}];
+    activeFileIdx=0;
+    renderOutputTabs();
+    $('#gstat').innerHTML='<span style="color:var(--gno-hot)">✓ preview ready · click ▶ smelt to run live</span>';
+  }
+}
+
+$('#runWasm').addEventListener('click',compileLive);
+$('#optIdiomatic').addEventListener('change',compileLive);
+$('#optShared').addEventListener('change',compileLive);
+document.querySelectorAll('.pg-tab').forEach(b=>b.addEventListener('click',()=>selectPreset(b.dataset.k,true)));
+
+$('#soledit').addEventListener('keydown',(e)=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();compileLive();return;}
+  if(e.key==='Tab'){
+    e.preventDefault();
+    const el=e.target,s=el.selectionStart,end=el.selectionEnd;
+    el.value=el.value.substring(0,s)+'    '+el.value.substring(end);
+    el.selectionStart=el.selectionEnd=s+4;
+  }
+});
+
+$('#copyOut').addEventListener('click',async(e)=>{
+  const f=currentFiles[activeFileIdx];
+  if(!f)return;
+  try{await navigator.clipboard.writeText(f.content);e.target.textContent='copied ✓';}catch(_){e.target.textContent='ctrl+c';}
+  setTimeout(()=>e.target.textContent='copy',1400);
+});
+
+$('#dlOut').addEventListener('click',()=>{
+  const f=currentFiles[activeFileIdx];
+  if(!f)return;
+  const blob=new Blob([f.content],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=f.path.split('/').pop();
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+
+selectPreset('counter',false);
 
 /* ---------------- passes progress ---------------- */
 new IntersectionObserver(es=>es.forEach(async e=>{
