@@ -1,31 +1,31 @@
 #!/bin/sh
-# Instalador oficial de gnofy (https://gnofy.xyz) para Linux y macOS.
-# Uso:
-#   curl -sSfL https://gnofy.xyz/install.sh | sh
+# Official installer for smelt (https://smeltcli.xyz) on Linux and macOS.
+# Usage:
+#   curl -sSfL https://smeltcli.xyz/install.sh | sh
 #
-# Variables opcionales:
-#   GNOFY_VERSION      Versión a instalar (por defecto: "latest", ej. "v0.4.0")
-#   GNOFY_BASE_URL     URL base de releases (por defecto: "https://gnofy.xyz/releases")
-#   GNOFY_INSTALL_DIR  Directorio de destino (por defecto: "$HOME/.gnofy/bin")
+# Optional environment variables:
+#   SMELT_VERSION      Version to install (default: "latest", e.g. "v0.5.0")
+#   SMELT_BASE_URL     Releases base URL (default: "https://smeltcli.xyz/releases")
+#   SMELT_INSTALL_DIR  Destination directory (default: "$HOME/.smelt/bin")
 
 set -eu
 
-BASE_URL="${GNOFY_BASE_URL:-https://gnofy.xyz/releases}"
-VERSION="${GNOFY_VERSION:-latest}"
-INSTALL_DIR="${GNOFY_INSTALL_DIR:-$HOME/.gnofy/bin}"
-BIN_NAME="gnofy"
+BASE_URL="${SMELT_BASE_URL:-https://smeltcli.xyz/releases}"
+VERSION="${SMELT_VERSION:-latest}"
+INSTALL_DIR="${SMELT_INSTALL_DIR:-$HOME/.smelt/bin}"
+BIN_NAME="smelt"
 
 say() {
-    printf '[gnofy-install] %s\n' "$1"
+    printf '[smelt-install] %s\n' "$1"
 }
 
 fail() {
-    printf '[gnofy-install] ERROR: %s\n' "$1" >&2
+    printf '[smelt-install] ERROR: %s\n' "$1" >&2
     exit 1
 }
 
 need_cmd() {
-    command -v "$1" >/dev/null 2>&1 || fail "se requiere '$1' para continuar"
+    command -v "$1" >/dev/null 2>&1 || fail "'$1' is required to continue"
 }
 
 download() {
@@ -36,7 +36,7 @@ download() {
     elif command -v wget >/dev/null 2>&1; then
         wget -qO "$dest" "$url"
     else
-        fail "no se encontró 'curl' ni 'wget' en el PATH"
+        fail "neither 'curl' nor 'wget' was found in PATH"
     fi
 }
 
@@ -45,7 +45,7 @@ detect_os() {
     case "$os" in
         linux*)  printf 'linux' ;;
         darwin*) printf 'darwin' ;;
-        *)       fail "sistema operativo no soportado por este script: $os (en Windows usa https://gnofy.xyz/install.ps1)" ;;
+        *)       fail "unsupported operating system: $os (on Windows use https://smeltcli.xyz/install.ps1)" ;;
     esac
 }
 
@@ -54,7 +54,7 @@ detect_arch() {
     case "$arch" in
         x86_64|amd64)  printf 'amd64' ;;
         arm64|aarch64) printf 'arm64' ;;
-        *)             fail "arquitectura no soportada: $arch" ;;
+        *)             fail "unsupported architecture: $arch" ;;
     esac
 }
 
@@ -65,7 +65,7 @@ verify_sha256() {
 
     expected="$(awk -v f="$archive_name" '$2 == f || $2 == "*"f { print $1; exit }' "$checksums_file")"
     if [ -z "$expected" ]; then
-        fail "no se encontró checksum SHA-256 para $archive_name en checksums.txt"
+        fail "SHA-256 checksum not found for $archive_name in checksums.txt"
     fi
 
     if command -v sha256sum >/dev/null 2>&1; then
@@ -73,14 +73,14 @@ verify_sha256() {
     elif command -v shasum >/dev/null 2>&1; then
         actual="$(shasum -a 256 "$archive_file" | awk '{ print $1 }')"
     else
-        say "aviso: ni sha256sum ni shasum disponibles; omitiendo verificación SHA-256"
+        say "warning: neither sha256sum nor shasum found; skipping SHA-256 verification"
         return 0
     fi
 
     if [ "$actual" != "$expected" ]; then
-        fail "checksum SHA-256 inválido para $archive_name (esperado: $expected, obtenido: $actual)"
+        fail "invalid SHA-256 checksum for $archive_name (expected: $expected, got: $actual)"
     fi
-    say "sha256 verificado ($archive_name)"
+    say "sha256 verified ($archive_name)"
 }
 
 main() {
@@ -89,36 +89,36 @@ main() {
     OS="$(detect_os)"
     ARCH="$(detect_arch)"
 
-    TMP_DIR="$(mktemp -d 2>/dev/null || mktemp -d -t gnofy-install)"
+    TMP_DIR="$(mktemp -d 2>/dev/null || mktemp -d -t smelt-install)"
     trap 'rm -rf "$TMP_DIR"' EXIT INT TERM
 
     if [ "$VERSION" = "latest" ]; then
-        say "consultando última versión en ${BASE_URL}/latest.txt"
+        say "checking latest version at ${BASE_URL}/latest.txt"
         download "${BASE_URL}/latest.txt" "${TMP_DIR}/latest.txt"
         VERSION="$(tr -d ' \t\r\n' < "${TMP_DIR}/latest.txt")"
-        [ -n "$VERSION" ] || fail "latest.txt vacío"
+        [ -n "$VERSION" ] || fail "latest.txt is empty"
     fi
 
-    ARCHIVE="gnofy_${OS}_${ARCH}.tar.gz"
+    ARCHIVE="smelt_${OS}_${ARCH}.tar.gz"
     ARCHIVE_URL="${BASE_URL}/${VERSION}/${ARCHIVE}"
     CHECKSUMS_URL="${BASE_URL}/${VERSION}/checksums.txt"
 
-    say "instalando gnofy ${VERSION} (${OS}/${ARCH}) en ${INSTALL_DIR}"
-    say "descargando ${ARCHIVE_URL}"
+    say "installing smelt ${VERSION} (${OS}/${ARCH}) into ${INSTALL_DIR}"
+    say "downloading ${ARCHIVE_URL}"
     download "$ARCHIVE_URL" "${TMP_DIR}/${ARCHIVE}"
 
-    say "descargando checksums.txt"
+    say "downloading checksums.txt"
     download "$CHECKSUMS_URL" "${TMP_DIR}/checksums.txt"
     verify_sha256 "${TMP_DIR}/${ARCHIVE}" "$ARCHIVE" "${TMP_DIR}/checksums.txt"
 
     mkdir -p "$INSTALL_DIR"
     tar -xzf "${TMP_DIR}/${ARCHIVE}" -C "${TMP_DIR}"
 
-    [ -f "${TMP_DIR}/${BIN_NAME}" ] || fail "el archivo descargado no contiene el binario '${BIN_NAME}'"
+    [ -f "${TMP_DIR}/${BIN_NAME}" ] || fail "downloaded archive does not contain '${BIN_NAME}'"
     mv "${TMP_DIR}/${BIN_NAME}" "${INSTALL_DIR}/${BIN_NAME}"
     chmod +x "${INSTALL_DIR}/${BIN_NAME}"
 
-    say "instalado en ${INSTALL_DIR}/${BIN_NAME}"
+    say "installed at ${INSTALL_DIR}/${BIN_NAME}"
     if "${INSTALL_DIR}/${BIN_NAME}" version >/dev/null 2>&1; then
         "${INSTALL_DIR}/${BIN_NAME}" version
     fi
@@ -126,16 +126,16 @@ main() {
     case ":${PATH}:" in
         *":${INSTALL_DIR}:"*) ;;
         *)
-            printf '\nAñade gnofy a tu PATH:\n'
+            printf '\nAdd smelt to your PATH:\n'
             printf '  export PATH="%s:$PATH"\n' "$INSTALL_DIR"
             ;;
     esac
 
-    printf '\nPrimeros pasos:\n'
-    printf '  gnofy analyze ./contracts                  Auditar migrabilidad Solidity -> Gno\n'
-    printf '  gnofy convert --idiomatic ./Token.sol      Transpilar a Gno idiomático (GRC-20 / Render)\n'
-    printf '  gnofy verify ./out                         Validar con gno test\n'
-    printf '  https://gnofy.xyz\n\n'
+    printf '\nQuick start:\n'
+    printf '  smelt analyze ./contracts                  Audit Solidity -> Gno migrability\n'
+    printf '  smelt convert --idiomatic ./Token.sol      Transpile to idiomatic Gno (GRC-20 / Render)\n'
+    printf '  smelt verify ./out                         Verify with gno test\n'
+    printf '  https://smeltcli.xyz\n\n'
 }
 
 main "$@"

@@ -1,7 +1,7 @@
 package passes
 
 import (
-	"github.com/gnofy-xyz/gnofy/internal/ir"
+	"github.com/aber-dev-crypto/smelt/internal/ir"
 )
 
 // ModifiersPass expande deterministamente los modifiers de Solidity dentro del cuerpo

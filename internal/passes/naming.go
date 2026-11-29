@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/gnofy-xyz/gnofy/internal/ir"
+	"github.com/aber-dev-crypto/smelt/internal/ir"
 )
 
 // NamingPass adapta nombres Solidity a convenciones Go/Gno (visibilidad por mayúscula,

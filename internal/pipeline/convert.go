@@ -1,6 +1,6 @@
-// Package pipeline orquesta el flujo completo de conversión Solidity -> Gno,
-// incluyendo resolución opcional de huecos IA con gnofy.lock y bucle acotado
-// de autorreparación verificado por `gno test`.
+// Package pipeline orchestrates the full Solidity -> Gno conversion flow,
+// including optional AI hole resolution with smelt.lock and a bounded
+// self-repair loop verified by `gno test`.
 package pipeline
 
 import (
@@ -9,12 +9,12 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/gnofy-xyz/gnofy/internal/ai"
-	gnogen "github.com/gnofy-xyz/gnofy/internal/codegen/gno"
-	"github.com/gnofy-xyz/gnofy/internal/frontend/solc"
-	"github.com/gnofy-xyz/gnofy/internal/ir"
-	"github.com/gnofy-xyz/gnofy/internal/passes"
-	"github.com/gnofy-xyz/gnofy/internal/verify"
+	"github.com/aber-dev-crypto/smelt/internal/ai"
+	gnogen "github.com/aber-dev-crypto/smelt/internal/codegen/gno"
+	"github.com/aber-dev-crypto/smelt/internal/frontend/solc"
+	"github.com/aber-dev-crypto/smelt/internal/ir"
+	"github.com/aber-dev-crypto/smelt/internal/passes"
+	"github.com/aber-dev-crypto/smelt/internal/verify"
 )
 
 // Verifier abstrae la verificación con `gno test` para facilitar tests unitarios del bucle de reparación.
@@ -30,7 +30,7 @@ type ConvertOptions struct {
 	Codegen      gnogen.Options
 	AIMode       string // "off" (default) o "assist"
 	AIResolver   ai.HoleResolver
-	LockfilePath string // ej. "gnofy.lock"
+	LockfilePath string // e.g. "smelt.lock"
 	Verify       bool
 	Verifier     Verifier
 	MaxRetries   int // reintentos máximos de reparación IA ante error de gno test (default 2)
@@ -70,7 +70,7 @@ func Convert(ctx context.Context, opts ConvertOptions) (*ConvertResult, error) {
 	return ConvertModule(ctx, mod, opts)
 }
 
-// ConvertModule ejecuta generación, caché gnofy.lock y bucle de verificación/reparación sobre una IR ya bajada.
+// ConvertModule runs codegen, smelt.lock caching, and the verification/repair loop on a lowered IR module.
 func ConvertModule(ctx context.Context, mod *ir.Module, opts ConvertOptions) (*ConvertResult, error) {
 	maxRetries := opts.MaxRetries
 	if maxRetries < 0 {
@@ -179,8 +179,8 @@ func ConvertModule(ctx context.Context, mod *ir.Module, opts ConvertOptions) (*C
 		cached.ResetAttempt(lastErr, bypass)
 	}
 
-	// Si falló tras todos los reintentos de IA, revertir a stubs seguros TODO(gnofy)
-	// para nunca dejar código IA roto ni contaminar gnofy.lock.
+	// If verification still fails after all AI retries, revert to safe TODO(smelt) stubs
+	// so broken AI code is never left on disk and smelt.lock is never polluted.
 	if aiActive && len(cached.Stats.PendingLock) > 0 {
 		fallbackOpts := genOpts
 		fallbackOpts.Resolver = ai.NoopResolver{}
@@ -202,7 +202,7 @@ func ConvertModule(ctx context.Context, mod *ir.Module, opts ConvertOptions) (*C
 			FellBackToStubs: true,
 			VerifyOutput:    verifyOut,
 			LastError:       lastErr,
-		}, fmt.Errorf("verificación falló tras %d intento(s) IA; se revirtió a stubs TODO seguros:\n%s", attempts, lastErr)
+		}, fmt.Errorf("verification failed after %d AI attempt(s); reverted to safe TODO stubs:\n%s", attempts, lastErr)
 	}
 
 	return &ConvertResult{
@@ -215,7 +215,7 @@ func ConvertModule(ctx context.Context, mod *ir.Module, opts ConvertOptions) (*C
 		Verified:     false,
 		VerifyOutput: verifyOut,
 		LastError:    lastErr,
-	}, fmt.Errorf("verificación falló:\n%s", lastErr)
+	}, fmt.Errorf("verification failed:\n%s", lastErr)
 }
 
 func uniquePackageDirs(outDir string, files []gnogen.OutputFile) []string {

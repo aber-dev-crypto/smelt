@@ -3,7 +3,7 @@ package passes
 import (
 	"strconv"
 
-	"github.com/gnofy-xyz/gnofy/internal/ir"
+	"github.com/aber-dev-crypto/smelt/internal/ir"
 )
 
 // StandardsPass detecta estándares Solidity (ERC-20, Ownable) para emitir

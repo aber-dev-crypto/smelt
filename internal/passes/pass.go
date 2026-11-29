@@ -5,7 +5,7 @@ package passes
 import (
 	"fmt"
 
-	"github.com/gnofy-xyz/gnofy/internal/ir"
+	"github.com/aber-dev-crypto/smelt/internal/ir"
 )
 
 // Pass transforma una Module IR de forma determinista.
@@ -24,7 +24,7 @@ func NewPipeline(passes ...Pass) *Pipeline {
 	return &Pipeline{passes: passes}
 }
 
-// DefaultPipeline devuelve la secuencia estándar de pases deterministas de gnofy.
+// DefaultPipeline returns smelt's standard sequence of deterministic IR passes.
 func DefaultPipeline() *Pipeline {
 	return NewPipeline(
 		C3FlattenPass{},

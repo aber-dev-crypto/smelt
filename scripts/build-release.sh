@@ -1,28 +1,28 @@
 #!/usr/bin/env bash
-# Compila y empaqueta los binarios multiplataforma de gnofy listos para subir
-# al hosting estático de https://gnofy.xyz
+# Builds and packages multi-platform smelt binaries ready to publish
+# to https://smeltcli.xyz
 #
-# Uso:
-#   ./scripts/build-release.sh v0.4.0
+# Usage:
+#   ./scripts/build-release.sh v0.5.0
 #
-# Estructura generada en ./dist/ (lista para subir a la raíz de gnofy.xyz):
+# Output structure in ./dist/ (ready to deploy to the root of smeltcli.xyz):
 #   dist/
 #   ├── install.sh
 #   ├── install.ps1
 #   └── releases/
 #       ├── latest.txt
-#       └── v0.4.0/
-#           ├── gnofy_linux_amd64.tar.gz
-#           ├── gnofy_linux_arm64.tar.gz
-#           ├── gnofy_darwin_amd64.tar.gz
-#           ├── gnofy_darwin_arm64.tar.gz
-#           ├── gnofy_windows_amd64.zip
-#           ├── gnofy_windows_arm64.zip
+#       └── v0.5.0/
+#           ├── smelt_linux_amd64.tar.gz
+#           ├── smelt_linux_arm64.tar.gz
+#           ├── smelt_darwin_amd64.tar.gz
+#           ├── smelt_darwin_arm64.tar.gz
+#           ├── smelt_windows_amd64.zip
+#           ├── smelt_windows_arm64.zip
 #           └── checksums.txt
 
 set -euo pipefail
 
-VERSION="${1:-v0.4.0}"
+VERSION="${1:-v0.5.0}"
 GO_BIN="${GO_BIN:-go}"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 DIST_DIR="${ROOT_DIR}/dist"
@@ -46,18 +46,18 @@ TARGETS=(
 
 for entry in "${TARGETS[@]}"; do
     read -r GOOS GOARCH EXT <<< "$entry"
-    BIN="gnofy"
+    BIN="smelt"
     if [ "$GOOS" = "windows" ]; then
-        BIN="gnofy.exe"
+        BIN="smelt.exe"
     fi
 
     STAGE="$(mktemp -d)"
-    echo "[build-release] compilando ${GOOS}/${GOARCH} (${VERSION})..."
+    echo "[build-release] building ${GOOS}/${GOARCH} (${VERSION})..."
     CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" \
         "$GO_BIN" build -trimpath -ldflags="-s -w -X main.version=${VERSION}" \
-        -o "${STAGE}/${BIN}" "${ROOT_DIR}/cmd/gnofy"
+        -o "${STAGE}/${BIN}" "${ROOT_DIR}/cmd/smelt"
 
-    ARCHIVE="gnofy_${GOOS}_${GOARCH}.${EXT}"
+    ARCHIVE="smelt_${GOOS}_${GOARCH}.${EXT}"
     if [ "$EXT" = "tar.gz" ]; then
         tar -C "$STAGE" -czf "${REL_DIR}/${ARCHIVE}" "$BIN"
     else
@@ -73,8 +73,8 @@ done
 
 (
     cd "$REL_DIR"
-    sha256sum gnofy_*.tar.gz gnofy_*.zip > checksums.txt
+    sha256sum smelt_*.tar.gz smelt_*.zip > checksums.txt
 )
 
-echo "[build-release] listo en ${DIST_DIR}:"
+echo "[build-release] ready in ${DIST_DIR}:"
 ls -lh "$REL_DIR"

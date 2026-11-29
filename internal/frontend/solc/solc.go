@@ -361,7 +361,7 @@ func (r *Runner) runStandardJSON(ctx context.Context, bin string, sources map[st
 
 	// Redirigir stdout a archivo temporal evita truncamiento a 64 KiB del pipe
 	// cuando solcjs (Bun/Node) hace process.exit() antes de vaciar stdout.
-	tmpOut, err := os.CreateTemp("", "gnofy-solc-*.json")
+	tmpOut, err := os.CreateTemp("", "smelt-solc-*.json")
 	if err != nil {
 		return nil, fmt.Errorf("error creando archivo temporal para salida de %s: %w", bin, err)
 	}

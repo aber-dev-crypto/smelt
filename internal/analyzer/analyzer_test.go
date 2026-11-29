@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/gnofy-xyz/gnofy/internal/analyzer"
-	"github.com/gnofy-xyz/gnofy/internal/frontend/solc"
+	"github.com/aber-dev-crypto/smelt/internal/analyzer"
+	"github.com/aber-dev-crypto/smelt/internal/frontend/solc"
 )
 
 func compileAndAnalyze(t *testing.T, relPaths ...string) *analyzer.Report {
@@ -60,7 +60,7 @@ func TestAnalyzeSimpleERC20(t *testing.T) {
 	}
 	foundERC20 := false
 	for _, s := range rep.DetectedStandards {
-		if s == "ERC-20 (candidato a GRC-20)" {
+		if s == "ERC-20 (GRC-20 candidate)" {
 			foundERC20 = true
 		}
 	}

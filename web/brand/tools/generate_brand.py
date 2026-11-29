@@ -1,4 +1,4 @@
-"""Generate gnofy 'split shard' brand assets (SVG + PNG + ICO). Deterministic."""
+"""Generate Smelt 'split shard' brand assets (SVG + PNG + ICO). Deterministic."""
 import sys, os
 from PIL import Image, ImageDraw, ImageFilter
 OUT = sys.argv[1]; os.makedirs(f"{OUT}/brand", exist_ok=True)
@@ -56,17 +56,17 @@ def render(shapes, vb, size, bg=None, pad=0.0, glow=False):
 
 full, fvb = full_shapes(); fav, svb = fav_shapes()
 B = f"{OUT}/brand"
-open(f"{B}/gnofy-mark.svg","w").write(to_svg(full,fvb))
-open(f"{B}/gnofy-mark-dark.svg","w").write(to_svg(full,fvb,BG,pad=24))
+open(f"{B}/smelt-mark.svg","w").write(to_svg(full,fvb))
+open(f"{B}/smelt-mark-dark.svg","w").write(to_svg(full,fvb,BG,pad=24))
 open(f"{OUT}/favicon.svg","w").write(to_svg(fav,svb))
-render(full,fvb,1024).save(f"{B}/gnofy-mark-1024.png")
-render(full,fvb,512).save(f"{B}/gnofy-mark-512.png")
-render(full,fvb,1024,BG,pad=.2,glow=True).save(f"{B}/gnofy-github-avatar.png")
+render(full,fvb,1024).save(f"{B}/smelt-mark-1024.png")
+render(full,fvb,512).save(f"{B}/smelt-mark-512.png")
+render(full,fvb,1024,BG,pad=.2,glow=True).save(f"{B}/smelt-github-avatar.png")
 render(full,fvb,180,BG,pad=.14).save(f"{OUT}/apple-touch-icon.png")
 icos = [render(fav,svb,s) for s in (16,32,48)]
 icos[2].save(f"{OUT}/favicon.ico", sizes=[(16,16),(32,32),(48,48)], append_images=icos[:2])
 render(fav,svb,32).save(f"{OUT}/favicon-32.png")
 light=[(k,g,LIGHT.get(c,c)) for k,g,c in full]
-open(f"{B}/gnofy-mark-light.svg","w").write(to_svg(light,fvb))
-render(light,fvb,1024).save(f"{B}/gnofy-mark-light-1024.png")
+open(f"{B}/smelt-mark-light.svg","w").write(to_svg(light,fvb))
+render(light,fvb,1024).save(f"{B}/smelt-mark-light-1024.png")
 print("ok")

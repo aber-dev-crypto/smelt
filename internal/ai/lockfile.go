@@ -11,7 +11,7 @@ import (
 
 const LockfileVersion = "1"
 
-// LockEntry representa una resolución verificada y persistida en gnofy.lock.
+// LockEntry represents a verified resolution persisted in smelt.lock.
 type LockEntry struct {
 	HoleID   string `json:"hole_id"`
 	Reason   string `json:"reason"`
@@ -35,18 +35,18 @@ func NewLockfile() *Lockfile {
 	}
 }
 
-// LoadLockfile carga gnofy.lock si existe, o devuelve uno vacío si aún no existe.
+// LoadLockfile loads smelt.lock if present, or returns an empty Lockfile.
 func LoadLockfile(path string) (*Lockfile, error) {
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
 			return NewLockfile(), nil
 		}
-		return nil, fmt.Errorf("leyendo lockfile %s: %w", path, err)
+		return nil, fmt.Errorf("reading lockfile %s: %w", path, err)
 	}
 	var lf Lockfile
 	if err := json.Unmarshal(raw, &lf); err != nil {
-		return nil, fmt.Errorf("parseando lockfile %s: %w", path, err)
+		return nil, fmt.Errorf("parsing lockfile %s: %w", path, err)
 	}
 	if lf.Version == "" {
 		lf.Version = LockfileVersion
@@ -69,7 +69,7 @@ func SaveLockfile(path string, lf *Lockfile) error {
 	}
 	data, err := json.MarshalIndent(lf, "", "  ")
 	if err != nil {
-		return fmt.Errorf("serializando lockfile: %w", err)
+		return fmt.Errorf("serializing lockfile: %w", err)
 	}
 	data = append(data, '\n')
 	return os.WriteFile(path, data, 0o644)
@@ -84,7 +84,7 @@ type ResolveStats struct {
 	PendingLock map[string]LockEntry
 }
 
-// CachedResolver envuelve un HoleResolver con lectura de gnofy.lock y registro de estadísticas.
+// CachedResolver wraps a HoleResolver with smelt.lock lookups and stats tracking.
 type CachedResolver struct {
 	Inner     HoleResolver
 	Lock      *Lockfile
@@ -119,7 +119,7 @@ func (c *CachedResolver) ResetAttempt(prevErr string, bypassIDs map[string]bool)
 	}
 }
 
-// Resolve consulta primero gnofy.lock (si verificado y no en BypassIDs) y si no invoca Inner.
+// Resolve checks smelt.lock first (if verified and not bypassed), otherwise calls Inner.
 func (c *CachedResolver) Resolve(ctx context.Context, req HoleRequest) (HoleResolution, error) {
 	c.Stats.TotalHoles++
 

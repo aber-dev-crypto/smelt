@@ -1,5 +1,5 @@
-// Package ai define la capa opcional de resolución quirúrgica de nodos HoleIR
-// y el lockfile (gnofy.lock) que garantiza reproducibilidad en CI.
+// Package ai defines the optional surgical HoleIR resolution layer
+// and the lockfile (smelt.lock) that ensures deterministic CI builds.
 package ai
 
 import (
@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/gnofy-xyz/gnofy/internal/ir"
+	"github.com/aber-dev-crypto/smelt/internal/ir"
 )
 
 // HoleRequest encapsula el contexto mínimo y acotado enviado al motor IA para un hueco aislado.
@@ -53,9 +53,9 @@ func (f HoleResolverFunc) Resolve(ctx context.Context, req HoleRequest) (HoleRes
 // NoopResolver es la implementación por defecto (--ai=off): 100% determinista.
 type NoopResolver struct{}
 
-// Resolve emite un stub panic seguro documentando el motivo del hueco.
+// Resolve emits a safe panic stub documenting the hole reason.
 func (NoopResolver) Resolve(_ context.Context, req HoleRequest) (HoleResolution, error) {
-	code := fmt.Sprintf("panic(%q) // TODO(gnofy): revisar hueco %s", req.Hole.Reason, req.Hole.ID)
+	code := fmt.Sprintf("panic(%q) // TODO(smelt): review hole %s", req.Hole.Reason, req.Hole.ID)
 	return HoleResolution{
 		GnoCode: code,
 		Model:   "deterministic-stub",
@@ -64,15 +64,15 @@ func (NoopResolver) Resolve(_ context.Context, req HoleRequest) (HoleResolution,
 	}, nil
 }
 
-// FormatAnnotated envuelve una resolución IA con delimitadores auditables para grep/revisión.
+// FormatAnnotated wraps an AI resolution with auditable delimiters for grep/review.
 func FormatAnnotated(holeID string, res HoleResolution) string {
 	if res.Source == SourceStub {
 		return res.GnoCode
 	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "// BEGIN gnofy-ai hole=%s model=%s source=%s\n", holeID, res.Model, res.Source)
+	fmt.Fprintf(&b, "// BEGIN smelt-ai hole=%s model=%s source=%s\n", holeID, res.Model, res.Source)
 	b.WriteString(strings.TrimSpace(res.GnoCode))
 	b.WriteByte('\n')
-	fmt.Fprintf(&b, "// END gnofy-ai hole=%s", holeID)
+	fmt.Fprintf(&b, "// END smelt-ai hole=%s", holeID)
 	return b.String()
 }

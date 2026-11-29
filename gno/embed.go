@@ -1,4 +1,4 @@
-// Package gnoruntime expone los archivos fuente Gno de solrt embebidos en el binario gnofy.
+// Package gnoruntime exposes the pure-Gno solrt runtime source files embedded in the smelt binary.
 package gnoruntime
 
 import "embed"

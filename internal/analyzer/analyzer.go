@@ -1,5 +1,5 @@
-// Package analyzer evalúa contratos Solidity a partir del AST de solc
-// y clasifica su migrabilidad determinista hacia Gno sin generar código todavía.
+// Package analyzer evaluates Solidity contracts from the solc AST
+// and classifies their deterministic migrability to Gno before generating code.
 package analyzer
 
 import (
@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/gnofy-xyz/gnofy/internal/frontend/solc"
+	"github.com/aber-dev-crypto/smelt/internal/frontend/solc"
 )
 
 // Level clasifica el nivel de soporte determinista de un constructo Solidity.
@@ -77,15 +77,15 @@ func Analyze(res *solc.CompileResult) *Report {
 
 	standards := make(map[string]struct{})
 
-	// Registrar advertencias a nivel de compilación (pragmas relajados / shims)
+	// Record compiler-level warnings (relaxed pragmas / shims)
 	for _, f := range res.TargetFiles {
 		if orig, ok := res.RelaxedPragmas[f]; ok {
 			rep.addFinding(Finding{
 				Level:      LevelWarn,
 				Code:       "PRAGMA_RELAXED",
-				Message:    fmt.Sprintf("Pragma fijado (%s) relajado temporalmente a >=0.8.0 para analizar con el solc instalado", orig),
+				Message:    fmt.Sprintf("Pinned pragma (%s) temporarily relaxed to >=0.8.0 for the installed solc", orig),
 				Location:   f,
-				Suggestion: "Instala la versión exacta de solc o usa --strict-pragma para forzar coincidencia exacta.",
+				Suggestion: "Install the exact solc version or pass --strict-pragma to require an exact match.",
 			})
 		}
 	}
@@ -94,9 +94,9 @@ func Analyze(res *solc.CompileResult) *Report {
 		rep.addFinding(Finding{
 			Level:      LevelWarn,
 			Code:       "SHIM_IMPORT_USED",
-			Message:    fmt.Sprintf("Import externo resuelto mediante shim embebido: %s", imp),
+			Message:    fmt.Sprintf("External import resolved via built-in shim: %s", imp),
 			Location:   imp,
-			Suggestion: "Pasa --include-path <node_modules|lib> si deseas resolver la implementación real en disco.",
+			Suggestion: "Pass --include-path <node_modules|lib> to resolve the real implementation on disk.",
 		})
 		detectImportStandard(imp, standards)
 	}
@@ -210,17 +210,17 @@ func analyzeContract(src *solc.SourceOutput, contract *solc.Node, topLevelEvents
 		}
 	}
 
-	// Detectar estándares por firma de métodos (ERC-20 / ERC-721)
+	// Detect standards by method signatures (ERC-20 / ERC-721)
 	if fnNames["transfer"] && fnNames["approve"] && fnNames["transferFrom"] && fnNames["balanceOf"] {
-		standards["ERC-20 (candidato a GRC-20)"] = struct{}{}
+		standards["ERC-20 (GRC-20 candidate)"] = struct{}{}
 	}
 	if fnNames["ownerOf"] && fnNames["safeTransferFrom"] && fnNames["tokenURI"] {
-		standards["ERC-721 (candidato a GRC-721)"] = struct{}{}
+		standards["ERC-721 (GRC-721 candidate)"] = struct{}{}
 	}
 
 	if summary.TotalFunctions > 0 {
 		summary.DeterministicPct = (float64(summary.CleanFunctions) / float64(summary.TotalFunctions)) * 100.0
-		// Si existen holes a nivel de contrato (p.ej. variable de estado int256), nunca reportar 100%
+		// If contract-level holes exist (e.g. int256 state var), never report 100%
 		if summary.HoleCount > 0 && summary.DeterministicPct == 100.0 {
 			summary.DeterministicPct = 0.0
 		}
@@ -232,9 +232,9 @@ func analyzeContract(src *solc.SourceOutput, contract *solc.Node, topLevelEvents
 	case summary.HoleCount == 0:
 		summary.RecommendedMode = "deterministic (--ai=off)"
 	case summary.DeterministicPct >= 50:
-		summary.RecommendedMode = "hybrid (--ai=assist para huecos puntuales)"
+		summary.RecommendedMode = "hybrid (--ai=assist for isolated holes)"
 	default:
-		summary.RecommendedMode = "ai-assisted (--ai=assist / reescritura idiomática)"
+		summary.RecommendedMode = "ai-assisted (--ai=assist / idiomatic rewrite)"
 	}
 
 	return summary
@@ -247,9 +247,9 @@ func analyzeVariableDecl(src *solc.SourceOutput, contractName string, v *solc.No
 			Level:      LevelHole,
 			Code:       "UNSUPPORTED_WIDE_SIGNED_INT",
 			Contract:   contractName,
-			Message:    fmt.Sprintf("Entero con signo >64 bits (%s) en variable de estado '%s' (no existe I256 en solrt todavía)", wideType, v.Name),
+			Message:    fmt.Sprintf("Signed integer >64 bits (%s) on state variable '%s' (I256 not yet in solrt)", wideType, v.Name),
 			Location:   solc.SrcLocation(src.Path, src.Content, v.Src),
-			Suggestion: "Usa int64 o menor si cabe en 64 bits, o resuelve con --ai=assist / implementación I256 para evitar recorte silencioso.",
+			Suggestion: "Use int64 or smaller if values fit in 64 bits, or resolve with --ai=assist / custom I256 to avoid silent truncation.",
 		})
 	}
 	initNode := v.InitialValue
@@ -266,9 +266,9 @@ func analyzeVariableDecl(src *solc.SourceOutput, contractName string, v *solc.No
 				Level:      LevelWarn,
 				Code:       "HARDCODED_EVM_ADDRESS",
 				Contract:   contractName,
-				Message:    fmt.Sprintf("Dirección EVM literal (%s) en variable de estado '%s'", n.Value.String, v.Name),
+				Message:    fmt.Sprintf("Hardcoded EVM address literal (%s) in state variable '%s'", n.Value.String, v.Name),
 				Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-				Suggestion: "Sustituye la dirección 0x... por una dirección Bech32 de gno.land (g1...) o pásala por configuración/Init().",
+				Suggestion: "Replace the 0x... address with a gno.land Bech32 address (g1...) or pass it via Init().",
 			})
 		}
 		return true
@@ -298,13 +298,13 @@ func analyzeFunction(
 			Code:       "UNSUPPORTED_FALLBACK",
 			Contract:   contractName,
 			Function:   fnLabel,
-			Message:    fmt.Sprintf("Función '%s()' no tiene equivalente directo en Gno", fn.Kind),
+			Message:    fmt.Sprintf("Function '%s()' has no direct equivalent in Gno", fn.Kind),
 			Location:   solc.SrcLocation(src.Path, src.Content, fn.Src),
-			Suggestion: "En Gno las llamadas se despachan por nombre de función explícito; expón un método con nombre.",
+			Suggestion: "Gno dispatches calls by explicit function name; expose a named method instead.",
 		})
 	}
 
-	// constructor con argumentos
+	// constructor with arguments
 	if fn.Kind == "constructor" && len(fn.Parameters.ParamNodes()) > 0 {
 		summary.WarnCount++
 		rep.addFinding(Finding{
@@ -312,9 +312,9 @@ func analyzeFunction(
 			Code:       "CONSTRUCTOR_WITH_ARGS",
 			Contract:   contractName,
 			Function:   "constructor",
-			Message:    fmt.Sprintf("Constructor con %d parámetros (Gno 'func init()' no acepta argumentos)", len(fn.Parameters.ParamNodes())),
+			Message:    fmt.Sprintf("Constructor with %d parameters (Gno 'func init()' takes no arguments)", len(fn.Parameters.ParamNodes())),
 			Location:   solc.SrcLocation(src.Path, src.Content, fn.Src),
-			Suggestion: "gnofy generará una función explícita Init(...) protegida por guard 'initialized' o configuración de despliegue.",
+			Suggestion: "smelt will generate an explicit Init(...) function guarded by deployer and 'initialized'.",
 		})
 	}
 
@@ -326,13 +326,13 @@ func analyzeFunction(
 			Code:       "PAYABLE_NATIVE_VALUE",
 			Contract:   contractName,
 			Function:   fnLabel,
-			Message:    fmt.Sprintf("Función '%s' es payable (recibe moneda nativa vía msg.value)", fnLabel),
+			Message:    fmt.Sprintf("Function '%s' is payable (receives native coins via msg.value)", fnLabel),
 			Location:   solc.SrcLocation(src.Path, src.Content, fn.Src),
-			Suggestion: "En Gno los fondos adjuntos se leen con chain/banker (BankerTypeOriginSend) y denominación explícita (ej. ugnot).",
+			Suggestion: "In Gno, attached coins are read via chain/banker (BankerTypeOriginSend) with explicit denom (e.g. ugnot).",
 		})
 	}
 
-	// Comprobar parámetros y retornos por enteros con signo >64 bits (int72..int256)
+	// Check parameters and return values for >64-bit signed ints (int72..int256)
 	for _, p := range append(fn.Parameters.ParamNodes(), fn.ReturnParameters.ParamNodes()...) {
 		if wideType, ok := detectWideSignedType(p.TypeName, p.TypeDescriptions); ok {
 			hasHole = true
@@ -342,9 +342,9 @@ func analyzeFunction(
 				Code:       "UNSUPPORTED_WIDE_SIGNED_INT",
 				Contract:   contractName,
 				Function:   fnLabel,
-				Message:    fmt.Sprintf("Entero con signo >64 bits (%s) en firma de '%s'", wideType, fnLabel),
+				Message:    fmt.Sprintf("Signed integer >64 bits (%s) in signature of '%s'", wideType, fnLabel),
 				Location:   solc.SrcLocation(src.Path, src.Content, p.Src),
-				Suggestion: "gnofy no recorta int256 a int64 en silencio; usa int64 o resuelve explícitamente.",
+				Suggestion: "smelt never silently truncates int256 to int64; use int64 or resolve explicitly.",
 			})
 		}
 	}
@@ -364,9 +364,9 @@ func analyzeFunction(
 					Code:       "UNSUPPORTED_WIDE_SIGNED_INT",
 					Contract:   contractName,
 					Function:   fnLabel,
-					Message:    fmt.Sprintf("Variable local con signo >64 bits (%s %s) en '%s'", wideType, n.Name, fnLabel),
+					Message:    fmt.Sprintf("Local signed integer >64 bits (%s %s) in '%s'", wideType, n.Name, fnLabel),
 					Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-					Suggestion: "gnofy no recorta int256 a int64 en silencio; usa int64 o resuelve explícitamente.",
+					Suggestion: "smelt never silently truncates int256 to int64; use int64 or resolve explicitly.",
 				})
 			}
 		case "InlineAssembly":
@@ -377,11 +377,11 @@ func analyzeFunction(
 				Code:       "UNSUPPORTED_YUL",
 				Contract:   contractName,
 				Function:   fnLabel,
-				Message:    fmt.Sprintf("Bloque inline assembly (Yul) en '%s'", fnLabel),
+				Message:    fmt.Sprintf("Inline assembly (Yul) block in '%s'", fnLabel),
 				Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-				Suggestion: "Usa --ai=assist (HoleResolver) o reescribe la lógica de alto nivel con primitives de Gno (banker/grc20).",
+				Suggestion: "Use --ai=assist (HoleResolver) or rewrite the high-level logic with Gno primitives (banker/grc20).",
 			})
-			return false // no descender al sub-AST Yul
+			return false // do not descend into Yul sub-AST
 
 		case "TryStatement":
 			hasHole = true
@@ -391,9 +391,9 @@ func analyzeFunction(
 				Code:       "UNSUPPORTED_TRY_CATCH",
 				Contract:   contractName,
 				Function:   fnLabel,
-				Message:    fmt.Sprintf("Sentencia try/catch en '%s' (reversión parcial de estado distinta en GnoVM)", fnLabel),
+				Message:    fmt.Sprintf("try/catch statement in '%s' (partial rollback semantics differ in GnoVM)", fnLabel),
 				Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-				Suggestion: "Refactoriza devolviendo error explícito en Go/Gno en vez de capturar reverts de sub-llamadas.",
+				Suggestion: "Refactor to return explicit Go/Gno errors instead of catching sub-call reverts.",
 			})
 
 		case "UncheckedBlock":
@@ -403,9 +403,9 @@ func analyzeFunction(
 				Code:       "UNCHECKED_BLOCK",
 				Contract:   contractName,
 				Function:   fnLabel,
-				Message:    fmt.Sprintf("Bloque unchecked {} en '%s'", fnLabel),
+				Message:    fmt.Sprintf("unchecked {} block in '%s'", fnLabel),
 				Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-				Suggestion: "Se mapeará a operaciones Unchecked* en solrt (wrap-around explícito).",
+				Suggestion: "Mapped to Unchecked* operations in solrt (explicit wrap-around).",
 			})
 
 		case "NewExpression":
@@ -417,9 +417,9 @@ func analyzeFunction(
 					Code:       "UNSUPPORTED_CREATE",
 					Contract:   contractName,
 					Function:   fnLabel,
-					Message:    fmt.Sprintf("Despliegue dinámico 'new %s(...)' en '%s'", n.TypeName.Name, fnLabel),
+					Message:    fmt.Sprintf("Dynamic deployment 'new %s(...)' in '%s'", n.TypeName.Name, fnLabel),
 					Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-					Suggestion: "En Gno los Realms no despliegan otros Realms en runtime; usa structs/instancias gestionadas dentro de un Realm fábrica.",
+					Suggestion: "In Gno, Realms cannot deploy other Realms at runtime; store managed structs inside a factory Realm.",
 				})
 			}
 
@@ -433,9 +433,9 @@ func analyzeFunction(
 					Code:       "UNSUPPORTED_DELEGATECALL",
 					Contract:   contractName,
 					Function:   fnLabel,
-					Message:    fmt.Sprintf("Llamada de bajo nivel '.delegatecall()' en '%s'", fnLabel),
+					Message:    fmt.Sprintf("Low-level '.delegatecall()' in '%s'", fnLabel),
 					Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-					Suggestion: "Gno no soporta delegatecall/proxies EVM; sustituye por composición de packages o gobernanza nativa.",
+					Suggestion: "Gno does not support EVM delegatecall/proxies; use package composition or native governance.",
 				})
 			case "call", "staticcall", "callcode":
 				if isAddressType(n.Expression) {
@@ -446,9 +446,9 @@ func analyzeFunction(
 						Code:       "UNSUPPORTED_LOW_LEVEL_CALL",
 						Contract:   contractName,
 						Function:   fnLabel,
-						Message:    fmt.Sprintf("Llamada de bajo nivel '.%s()' sobre address en '%s'", n.MemberName, fnLabel),
+						Message:    fmt.Sprintf("Low-level '.%s()' on address in '%s'", n.MemberName, fnLabel),
 						Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-						Suggestion: "Usa llamadas tipadas a interfaces/packages Gno o chain/banker para transferencias nativas.",
+						Suggestion: "Use typed calls to Gno interfaces/packages or chain/banker for native coin transfers.",
 					})
 				}
 			case "origin":
@@ -459,9 +459,9 @@ func analyzeFunction(
 						Code:       "TX_ORIGIN_USAGE",
 						Contract:   contractName,
 						Function:   fnLabel,
-						Message:    fmt.Sprintf("Uso de tx.origin en '%s'", fnLabel),
+						Message:    fmt.Sprintf("Use of tx.origin in '%s'", fnLabel),
 						Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-						Suggestion: "Se mapea a runtime.OriginCaller(); revisa si realmente necesitas origin o PreviousRealm().",
+						Suggestion: "Mapped to runtime.OriginCaller(); verify whether you actually need origin or cur.Previous().",
 					})
 				}
 			case "balance":
@@ -472,14 +472,14 @@ func analyzeFunction(
 						Code:       "NATIVE_BALANCE_QUERY",
 						Contract:   contractName,
 						Function:   fnLabel,
-						Message:    fmt.Sprintf("Consulta de balance nativo '.balance' en '%s'", fnLabel),
+						Message:    fmt.Sprintf("Native balance query '.balance' in '%s'", fnLabel),
 						Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-						Suggestion: "Se mapea a banker.NewBanker(BankerTypeReadonly).GetCoins(addr).AmountOf(denom).",
+						Suggestion: "Mapped to banker.NewReadonlyBanker().GetCoin(addr, denom).",
 					})
 				}
 			case "mulDiv":
 				if n.Expression != nil && n.Expression.Name == "PRBMath" {
-					standards["PRBMath (mulDiv → solrt.MulDiv)"] = struct{}{}
+					standards["PRBMath (mulDiv -> solrt.MulDiv)"] = struct{}{}
 				}
 			}
 
@@ -491,9 +491,9 @@ func analyzeFunction(
 					Code:       "EXTERNAL_SELF_CALL",
 					Contract:   contractName,
 					Function:   fnLabel,
-					Message:    fmt.Sprintf("Auto-llamada externa 'this.%s(...)' en '%s'", n.MemberName, fnLabel),
+					Message:    fmt.Sprintf("External self-call 'this.%s(...)' in '%s'", n.MemberName, fnLabel),
 					Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-					Suggestion: "En Gno se simplifica a llamada local directa dentro del mismo Realm.",
+					Suggestion: "Simplified in Gno to a direct local function call inside the same Realm.",
 				})
 			}
 
@@ -514,9 +514,9 @@ func analyzeFunction(
 						Code:       "DYNAMIC_ERC20_CAST",
 						Contract:   contractName,
 						Function:   fnLabel,
-						Message:    "Cast dinámico IERC20(address) detectado (despacho de tokens por dirección en runtime)",
+						Message:    "Dynamic cast IERC20(address) detected (runtime token dispatch by address)",
 						Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-						Suggestion: "En Gno no se castea una address a interfaz en runtime; usa grc20.Teller o un registro de tokens (grc20reg).",
+						Suggestion: "In Gno you cannot cast an address to an interface at runtime; use grc20.Teller or a token registry (grc20reg).",
 					})
 				}
 			}
@@ -530,9 +530,9 @@ func analyzeFunction(
 					Code:       "UNSUPPORTED_SELFDESTRUCT",
 					Contract:   contractName,
 					Function:   fnLabel,
-					Message:    fmt.Sprintf("Uso de selfdestruct en '%s'", fnLabel),
+					Message:    fmt.Sprintf("Use of selfdestruct in '%s'", fnLabel),
 					Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-					Suggestion: "Sustituye por un flag 'paused/deprecated' y retiro de fondos vía banker.",
+					Suggestion: "Replace with a 'paused/deprecated' flag and explicit withdrawal via banker.",
 				})
 			}
 
@@ -544,9 +544,9 @@ func analyzeFunction(
 					Code:       "HARDCODED_EVM_ADDRESS",
 					Contract:   contractName,
 					Function:   fnLabel,
-					Message:    fmt.Sprintf("Dirección EVM literal (%s) en '%s'", n.Value.String, fnLabel),
+					Message:    fmt.Sprintf("Hardcoded EVM address (%s) in '%s'", n.Value.String, fnLabel),
 					Location:   solc.SrcLocation(src.Path, src.Content, n.Src),
-					Suggestion: "Sustituye por una dirección Bech32 (g1...) de gno.land.",
+					Suggestion: "Replace with a gno.land Bech32 address (g1...).",
 				})
 			}
 		}
@@ -625,11 +625,11 @@ func detectImportStandard(imp string, standards map[string]struct{}) {
 	case strings.Contains(lower, "safeerc20") || strings.Contains(lower, "ierc20"):
 		standards["ERC-20 / SafeERC20"] = struct{}{}
 	case strings.Contains(lower, "ownable"):
-		standards["OpenZeppelin Ownable (candidato a p/demo/ownable)"] = struct{}{}
+		standards["OpenZeppelin Ownable (ownable package candidate)"] = struct{}{}
 	case strings.Contains(lower, "pausable"):
 		standards["OpenZeppelin Pausable"] = struct{}{}
 	case strings.Contains(lower, "prbmath"):
-		standards["PRBMath (mulDiv → solrt.MulDiv)"] = struct{}{}
+		standards["PRBMath (mulDiv -> solrt.MulDiv)"] = struct{}{}
 	}
 }
 
@@ -638,12 +638,12 @@ func detectBaseStandard(name string, standards map[string]struct{}) {
 	case "ReentrancyGuard":
 		standards["OpenZeppelin ReentrancyGuard"] = struct{}{}
 	case "Ownable":
-		standards["OpenZeppelin Ownable (candidato a p/demo/ownable)"] = struct{}{}
+		standards["OpenZeppelin Ownable (ownable package candidate)"] = struct{}{}
 	case "Pausable":
 		standards["OpenZeppelin Pausable"] = struct{}{}
 	case "ERC20":
-		standards["ERC-20 (candidato a GRC-20)"] = struct{}{}
+		standards["ERC-20 (GRC-20 candidate)"] = struct{}{}
 	case "ERC721":
-		standards["ERC-721 (candidato a GRC-721)"] = struct{}{}
+		standards["ERC-721 (GRC-721 candidate)"] = struct{}{}
 	}
 }

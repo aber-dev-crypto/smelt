@@ -6,12 +6,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/gnofy-xyz/gnofy/internal/frontend/solc"
+	"github.com/aber-dev-crypto/smelt/internal/frontend/solc"
 )
 
-// Lower convierte el resultado compilado por solc en una Module IR determinista.
+// Lower converts the solc compilation result into a deterministic Module IR.
 func Lower(res *solc.CompileResult) *Module {
-	mod := &Module{Name: "gnofy"}
+	mod := &Module{Name: "smelt"}
 
 	for _, filePath := range res.TargetFiles {
 		src, ok := res.Sources[filePath]

@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	gnogen "github.com/gnofy-xyz/gnofy/internal/codegen/gno"
-	"github.com/gnofy-xyz/gnofy/internal/frontend/solc"
-	"github.com/gnofy-xyz/gnofy/internal/ir"
-	"github.com/gnofy-xyz/gnofy/internal/passes"
+	gnogen "github.com/aber-dev-crypto/smelt/internal/codegen/gno"
+	"github.com/aber-dev-crypto/smelt/internal/frontend/solc"
+	"github.com/aber-dev-crypto/smelt/internal/ir"
+	"github.com/aber-dev-crypto/smelt/internal/passes"
 )
 
 func assertValidGno117Syntax(t *testing.T, files []gnogen.OutputFile) {
@@ -136,8 +136,8 @@ func TestConvertUnsupportedYulEmitsSafeStubs(t *testing.T) {
 	files := convertFixture(t, "testdata/contracts/UnsupportedYul.sol")
 	src := findFile(t, files, "unsupportedyul.gno")
 
-	if !strings.Contains(src, `TODO(gnofy)`) || !strings.Contains(src, "UNSUPPORTED_YUL") {
-		t.Fatalf("esperaba stub TODO(gnofy) para UNSUPPORTED_YUL:\n%s", src)
+	if !strings.Contains(src, `TODO(smelt)`) || !strings.Contains(src, "UNSUPPORTED_YUL") {
+		t.Fatalf("expected TODO(smelt) stub for UNSUPPORTED_YUL:\n%s", src)
 	}
 }
 
@@ -170,7 +170,7 @@ func TestWriteFilesCleansStaleGnoFiles(t *testing.T) {
 	}
 
 	files := []gnogen.OutputFile{
-		{RelPath: "gnomod.toml", Content: []byte("module = \"gno.land/r/gnofy/newc\"\ngno = \"0.9\"\n")},
+		{RelPath: "gnomod.toml", Content: []byte("module = \"gno.land/r/smelt/newc\"\ngno = \"0.9\"\n")},
 		{RelPath: "newc.gno", Content: []byte("package newc\n")},
 	}
 	if err := gnogen.WriteFiles(outDir, files); err != nil {
@@ -288,8 +288,8 @@ func TestConvertIdiomaticRenderMarkdown(t *testing.T) {
 	}
 	assertValidGno117Syntax(t, files)
 	src := findFile(t, files, "counter.gno")
-	if !strings.Contains(src, "| Campo | Valor |") || !strings.Contains(src, "`count`") {
-		t.Fatalf("esperaba tabla Markdown en Render() idiomático:\n%s", src)
+	if !strings.Contains(src, "| Field | Value |") || !strings.Contains(src, "`count`") {
+		t.Fatalf("expected Markdown table in idiomatic Render():\n%s", src)
 	}
 }
 

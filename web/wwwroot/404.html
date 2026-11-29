@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 — gnofy</title>
+<title>404 — Smelt</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -71,7 +71,7 @@ footer{padding:14px 28px;border-top:1px solid var(--faint);font-size:12px;color:
 <div class="crt"></div><div class="noise"></div><div class="roll"></div>
 
 <header>
-  <a href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,.5 4,14.5 16,14.5" fill="#a892f4"/><polygon points="16,.5 28,14.5 16,14.5" fill="#6f58c9"/><rect x="2" y="15.5" width="28" height="1.6" fill="#8ff5d2"/><rect x="8" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="18" width="3" height="3" fill="#60ab96"/><rect x="16" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="20" y="18" width="3" height="3" fill="#60ab96"/><rect x="10" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="14" y="22" width="3" height="3" fill="#60ab96"/><rect x="18" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="26" width="3" height="3" fill="#60ab96"/><rect x="16" y="26" width="3" height="3" fill="#8ff5d2"/><rect x="14.5" y="29" width="3" height="3" fill="#60ab96"/></svg><b>gnofy</b> :: tty0</a>
+  <a href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,.5 4,14.5 16,14.5" fill="#a892f4"/><polygon points="16,.5 28,14.5 16,14.5" fill="#6f58c9"/><rect x="2" y="15.5" width="28" height="1.6" fill="#8ff5d2"/><rect x="8" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="18" width="3" height="3" fill="#60ab96"/><rect x="16" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="20" y="18" width="3" height="3" fill="#60ab96"/><rect x="10" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="14" y="22" width="3" height="3" fill="#60ab96"/><rect x="18" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="26" width="3" height="3" fill="#60ab96"/><rect x="16" y="26" width="3" height="3" fill="#8ff5d2"/><rect x="14.5" y="29" width="3" height="3" fill="#60ab96"/></svg><b>smelt</b> :: tty0</a>
   <span>exit status <span class="st">404</span> <span class="blink">█</span></span>
 </header>
 
@@ -82,7 +82,7 @@ footer{padding:14px 28px;border-top:1px solid var(--faint);font-size:12px;color:
   </div>
   <div>
     <div class="diag">
-      <div class="t"><span>● gnofy resolve</span><span>deterministic · no fallback</span></div>
+      <div class="t"><span>● smelt resolve</span><span>deterministic · no fallback</span></div>
       <pre id="out"></pre>
       <label class="prompt"><span>$</span><input id="cmd" autocomplete="off" spellcheck="false" placeholder="type help" aria-label="terminal command"></label>
     </div>
@@ -93,7 +93,7 @@ footer{padding:14px 28px;border-top:1px solid var(--faint);font-size:12px;color:
   </div>
 </main>
 
-<footer><span>gnofy.xyz — solidity in, gno out.</span><span><a href="https://github.com/gnofy-xyz/gnofy" style="text-decoration:none;color:var(--gno)">github</a> · EOF</span></footer>
+<footer><span>smeltcli.xyz — refine solidity into native gno.</span><span><a href="https://github.com/aber-dev-crypto/smelt" style="text-decoration:none;color:var(--gno)">github</a> · EOF</span></footer>
 
 <script>
 const ART=`██╗  ██╗ ██████╗ ██╗  ██╗
@@ -109,10 +109,10 @@ const path=esc(decodeURIComponentSafe(location.pathname+location.search)).slice(
 function decodeURIComponentSafe(s){try{return decodeURIComponent(s)}catch(_){return s}}
 const caret='^'.repeat(Math.max(1,Math.min(path.length,60)));
 const LINES=[
- `<span class="d">$</span> gnofy resolve ${path}`,
+ `<span class="d">$</span> smelt resolve ${path}`,
  ``,
  `<span class="e">error[E404]</span>: route not found in AST`,
- `  <span class="s">--&gt;</span> gnofy.xyz${path}`,
+ `  <span class="s">--&gt;</span> smeltcli.xyz${path}`,
  `   <span class="s">|</span>`,
  ` <span class="s">1 |</span> GET ${path}`,
  `   <span class="s">|</span>     <span class="e">${caret}</span> no matching node`,
@@ -133,7 +133,7 @@ const cmd=document.getElementById('cmd');
 const CMDS={
   help:()=>`<span class="h">commands</span>: cd ~ · ls · download · docs · github · whoami · clear`,
   ls:()=>`<span class="h">index.html</span>  <span class="s">install.sh</span>  <span class="s">install.ps1</span>  <span class="d">brand/</span>`,
-  github:()=>{setTimeout(()=>location.href='https://github.com/gnofy-xyz/gnofy',350);return 'opening github.com/gnofy-xyz/gnofy…'},
+  github:()=>{setTimeout(()=>location.href='https://github.com/aber-dev-crypto/smelt',350);return 'opening github.com/aber-dev-crypto/smelt…'},
   'git clone':()=>CMDS.github(),
   whoami:()=>`a lost realm. no PreviousRealm() found.`,
   docs:()=>{setTimeout(()=>location.href='/#pipeline',350);return 'opening pipeline docs…'},
@@ -147,7 +147,7 @@ cmd.addEventListener('keydown',e=>{
   const v=cmd.value.trim();cmd.value='';if(!v)return;
   if(v==='clear'){out.innerHTML='';return}
   const f=CMDS[v.toLowerCase()];
-  out.innerHTML+=`\n<span class="d">$</span> ${esc(v)}\n`+(f?f():`<span class="e">gnofy: command not found</span>: ${esc(v.split(' ')[0])}`);
+  out.innerHTML+=`\n<span class="d">$</span> ${esc(v)}\n`+(f?f():`<span class="e">smelt: command not found</span>: ${esc(v.split(' ')[0])}`);
   out.scrollTop=out.scrollHeight;
 });
 if(matchMedia('(hover:hover)').matches)cmd.focus({preventScroll:true});

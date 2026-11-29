@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gnofy — build log</title>
-<meta name="description" content="A timeline of how gnofy was built over two weeks.">
+<title>Smelt — build log</title>
+<meta name="description" content="A timeline of how Smelt was built over two weeks.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#050605">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://gnofy.xyz/timeline">
-<meta property="og:title" content="gnofy — build log">
-<meta property="og:description" content="Two weeks, five phases, v0.1 → v0.4. How the Solidity → Gno transpiler was built.">
-<meta property="og:image" content="https://gnofy.xyz/og-timeline.png">
+<meta property="og:url" content="https://smeltcli.xyz/timeline">
+<meta property="og:title" content="Smelt — build log">
+<meta property="og:description" content="Two weeks, five phases, v0.1 → v0.5. How the Solidity → Gno transpiler was built.">
+<meta property="og:image" content="https://smeltcli.xyz/og-timeline.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://gnofy.xyz/og-timeline.png">
+<meta name="twitter:image" content="https://smeltcli.xyz/og-timeline.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -172,7 +172,7 @@ footer{padding:22px 28px;border-top:1px solid var(--faint);font-size:12px;color:
 <div class="crt"></div><div class="noise"></div><div class="roll"></div>
 
 <header class="bar">
-  <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,.5 4,14.5 16,14.5" fill="#a892f4"/><polygon points="16,.5 28,14.5 16,14.5" fill="#6f58c9"/><rect x="2" y="15.5" width="28" height="1.6" fill="#8ff5d2"/><rect x="8" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="18" width="3" height="3" fill="#60ab96"/><rect x="16" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="20" y="18" width="3" height="3" fill="#60ab96"/><rect x="10" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="14" y="22" width="3" height="3" fill="#60ab96"/><rect x="18" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="26" width="3" height="3" fill="#60ab96"/><rect x="16" y="26" width="3" height="3" fill="#8ff5d2"/><rect x="14.5" y="29" width="3" height="3" fill="#60ab96"/></svg><b>gnofy</b> :: build.log <span class="blink">█</span></a>
+  <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,.5 4,14.5 16,14.5" fill="#a892f4"/><polygon points="16,.5 28,14.5 16,14.5" fill="#6f58c9"/><rect x="2" y="15.5" width="28" height="1.6" fill="#8ff5d2"/><rect x="8" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="18" width="3" height="3" fill="#60ab96"/><rect x="16" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="20" y="18" width="3" height="3" fill="#60ab96"/><rect x="10" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="14" y="22" width="3" height="3" fill="#60ab96"/><rect x="18" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="26" width="3" height="3" fill="#60ab96"/><rect x="16" y="26" width="3" height="3" fill="#8ff5d2"/><rect x="14.5" y="29" width="3" height="3" fill="#60ab96"/></svg><b>smelt</b> :: build.log <span class="blink">█</span></a>
   <nav><a href="#log">[01] log</a><a href="#files">[02] files</a><a href="#numbers">[03] numbers</a><a href="/">[~] home</a></nav>
   <div class="progress" id="prog"></div>
 </header>
@@ -213,11 +213,11 @@ footer{padding:22px 28px;border-top:1px solid var(--faint);font-size:12px;color:
       <div class="stat"><b data-n="5">0</b><span>deterministic IR passes</span></div>
       <div class="stat"><b data-n="5">0</b><span>GnoVM functional flows</span></div>
     </div>
-    <div class="end"><a class="btn primary" href="/#download">↓ get gnofy</a><a class="btn" href="/">cd ~</a></div>
+    <div class="end"><a class="btn primary" href="/#download">↓ get smelt</a><a class="btn" href="/">cd ~</a></div>
   </div>
 </section>
 
-<footer><span>gnofy.xyz — build log</span><span><a href="https://github.com/gnofy-xyz/gnofy" style="text-decoration:none;color:inherit">github ↗</a> · EOF</span></footer>
+<footer><span>smeltcli.xyz — build log</span><span><a href="https://github.com/aber-dev-crypto/smelt" style="text-decoration:none;color:inherit">github ↗</a> · EOF</span></footer>
 
 <script>
 const PH={
@@ -231,14 +231,14 @@ const PHDESC={
  1:'Go 1.27 on the host, strict Go 1.17 for the output, and the AST comes from solc --standard-json instead of a hand-written parser.',
  2:'A language-agnostic IR, a pure-Gno runtime (solrt) and the first end-to-end codegen: Counter and SimpleERC20 pass gno test.',
  3:'C3 linearization identical to Solidity, real Foundry projects, and native gno.land output: ERC-20 → GRC-20 plus Render().',
- 4:'AI never sees the whole contract, only isolated HoleIR nodes. Every resolution is verified and pinned in gnofy.lock.',
+ 4:'AI never sees the whole contract, only isolated HoleIR nodes. Every resolution is verified and pinned in smelt.lock.',
  5:'Production contracts, functional lifecycles on GnoVM, solrt embedded in the binary.',
 };
 const DAYS=[
  {p:1,d:'13',w:'fri',t:'Project skeleton',
   note:'Starting decisions: Go 1.27 host, Go 1.17 target, consume solc’s AST.',
-  log:[['chore','','init module github.com/gnofy-xyz/gnofy (go 1.27)'],['feat','cli','gnofy skeleton with analyze/convert/verify'],['test','','initial corpus: Counter.sol']],
-  files:['go.mod','cmd/gnofy/main.go','testdata/contracts/Counter.sol']},
+  log:[['chore','','init module github.com/aber-dev-crypto/smelt (go 1.27)'],['feat','cli','smelt skeleton with analyze/convert/verify'],['test','','initial corpus: Counter.sol']],
+  files:['go.mod','cmd/smelt/main.go','testdata/contracts/Counter.sol']},
  {p:1,d:'14',w:'sat',t:'solc invocation & AST model',
   log:[['feat','solc','Runner for solc --standard-json + CompileResult'],['feat','solc','typed compact-AST model (Node, TypeDescriptions)'],['feat','solc','Diagnostic + Compiler interface for offline tests']],
   files:['internal/frontend/solc/solc.go','internal/frontend/solc/ast.go']},
@@ -257,7 +257,7 @@ const DAYS=[
   files:['internal/passes/{pass,naming,crossing}.go','internal/codegen/gno/generator.go']},
  {p:2,d:'19',w:'thu',t:'SimpleERC20 & verification',ms:'v0.2',msText:'deterministic end-to-end MVP',
   note:'<em>Iteration:</em> mappings need deterministic iteration and Solidity’s zero-value default, so <code>OrderedMap</code> went into the runtime.',
-  log:[['feat','solrt','deterministic OrderedMap with U256 helpers'],['feat','passes','deterministic modifier expansion'],['feat','verify','gno test -v ./... runner'],['feat','cli','gnofy convert & gnofy verify'],['test','codegen','SimpleERC20 transpiles and compiles']],
+  log:[['feat','solrt','deterministic OrderedMap with U256 helpers'],['feat','passes','deterministic modifier expansion'],['feat','verify','gno test -v ./... runner'],['feat','cli','smelt convert & smelt verify'],['test','codegen','SimpleERC20 transpiles and compiles']],
   files:['gno/p/solrt/map.gno','internal/passes/modifiers.go','internal/verify/verifier.go']},
  {p:3,d:'20',w:'fri',t:'C3 linearization',
   log:[['feat','passes','c3flatten, identical to Solidity’s linearization'],['feat','passes','rewrite super calls into chained helpers'],['test','','MultiInherit.sol']],
@@ -273,7 +273,7 @@ const DAYS=[
   log:[['feat','ai','HoleResolver interface + default NoopResolver'],['feat','ai','OpenAI-compatible client (Ollama, llama.cpp, LM Studio, APIs)'],['fix','ai','StripCodeFences for fenced model replies'],['test','ai','resolver against a mocked HTTP server']],
   files:['internal/ai/resolver.go','internal/ai/openai_compat.go']},
  {p:4,d:'24',w:'tue',t:'Lockfile & repair loop',ms:'v0.4',msText:'surgical AI without losing reproducibility',
-  log:[['feat','ai','gnofy.lock (deterministic JSON) + CachedResolver'],['feat','pipeline','solc → IR → passes → codegen → verify orchestration'],['feat','pipeline','bounded repair loop with safe TODO fallback'],['test','pipeline','2nd-attempt success + lock; fallback when AI fails']],
+  log:[['feat','ai','smelt.lock (deterministic JSON) + CachedResolver'],['feat','pipeline','solc → IR → passes → codegen → verify orchestration'],['feat','pipeline','bounded repair loop with safe TODO fallback'],['test','pipeline','2nd-attempt success + lock; fallback when AI fails']],
   files:['internal/ai/lockfile.go','internal/pipeline/convert.go']},
  {p:5,d:'25',w:'wed',t:'Real-world contracts',
   log:[['test','analyzer','production contracts'],['test','codegen','real fundraising contract'],['test','pipeline','disperse with --ai=assist'],['test','verify','functional GnoVM lifecycles']],
@@ -283,7 +283,7 @@ const DAYS=[
   files:['gno/embed.go','README.md']},
 ];
 const EVO=[
- ['cmd/gnofy/main.go',1,[1,2,3,4],'analyze → convert/verify → --idiomatic → --ai + gnofy.lock'],
+ ['cmd/smelt/main.go',1,[1,2,3,4],'analyze → convert/verify → --idiomatic → --ai + smelt.lock'],
  ['frontend/solc/solc.go',1,[1,3],'standard-json → solcjs → Foundry remappings + shims'],
  ['frontend/solc/ast.go',1,[1],'initial model → polymorphic fields'],
  ['analyzer/analyzer.go',1,[1,3,4],'auto/warn/hole → standards → --ai hints'],

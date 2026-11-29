@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/gnofy-xyz/gnofy/internal/ai"
-	"github.com/gnofy-xyz/gnofy/internal/ir"
+	"github.com/aber-dev-crypto/smelt/internal/ai"
+	"github.com/aber-dev-crypto/smelt/internal/ir"
 )
 
 func TestOpenAICompatResolverAndStripFences(t *testing.T) {
@@ -84,7 +84,7 @@ func TestOpenAICompatResolverAndStripFences(t *testing.T) {
 }
 
 func TestLockfileRoundTripAndCacheHit(t *testing.T) {
-	lockPath := filepath.Join(t.TempDir(), "gnofy.lock")
+	lockPath := filepath.Join(t.TempDir(), "smelt.lock")
 
 	var calls atomic.Int32
 	mockInner := ai.HoleResolverFunc(func(_ context.Context, req ai.HoleRequest) (ai.HoleResolution, error) {
@@ -116,7 +116,7 @@ func TestLockfileRoundTripAndCacheHit(t *testing.T) {
 		t.Fatalf("SaveLockfile: %v", err)
 	}
 
-	// 2. Segunda ejecución: hit en gnofy.lock -> 0 llamadas al modelo IA
+	// 2. Second run: hit in smelt.lock -> 0 calls to AI model
 	lf2, err := ai.LoadLockfile(lockPath)
 	if err != nil {
 		t.Fatalf("LoadLockfile #2: %v", err)

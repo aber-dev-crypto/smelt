@@ -1,21 +1,21 @@
-﻿# Instalador oficial de gnofy (https://gnofy.xyz) para Windows (PowerShell 5.1 / 7+).
-# Uso:
-#   irm https://gnofy.xyz/install.ps1 | iex
+﻿# Official installer for smelt (https://smeltcli.xyz) on Windows (PowerShell 5.1 / 7+).
+# Usage:
+#   irm https://smeltcli.xyz/install.ps1 | iex
 #
-# Variables de entorno opcionales:
-#   $env:GNOFY_VERSION      Versión a instalar (por defecto: "latest", ej. "v0.4.0")
-#   $env:GNOFY_BASE_URL     URL base de releases (por defecto: "https://gnofy.xyz/releases")
-#   $env:GNOFY_INSTALL_DIR  Directorio de destino (por defecto: "$HOME\.gnofy\bin")
+# Optional environment variables:
+#   $env:SMELT_VERSION      Version to install (default: "latest", e.g. "v0.5.0")
+#   $env:SMELT_BASE_URL     Releases base URL (default: "https://smeltcli.xyz/releases")
+#   $env:SMELT_INSTALL_DIR  Destination directory (default: "$HOME\.smelt\bin")
 
 $ErrorActionPreference = "Stop"
 
-$BaseUrl    = if ($env:GNOFY_BASE_URL)    { $env:GNOFY_BASE_URL.TrimEnd("/") } else { "https://gnofy.xyz/releases" }
-$Version    = if ($env:GNOFY_VERSION)     { $env:GNOFY_VERSION }               else { "latest" }
-$InstallDir = if ($env:GNOFY_INSTALL_DIR) { $env:GNOFY_INSTALL_DIR }           else { Join-Path $HOME ".gnofy\bin" }
-$BinName    = "gnofy.exe"
+$BaseUrl    = if ($env:SMELT_BASE_URL)    { $env:SMELT_BASE_URL.TrimEnd("/") } else { "https://smeltcli.xyz/releases" }
+$Version    = if ($env:SMELT_VERSION)     { $env:SMELT_VERSION }               else { "latest" }
+$InstallDir = if ($env:SMELT_INSTALL_DIR) { $env:SMELT_INSTALL_DIR }           else { Join-Path $HOME ".smelt\bin" }
+$BinName    = "smelt.exe"
 
 function Write-Info([string]$Message) {
-    Write-Host "[gnofy-install] $Message"
+    Write-Host "[smelt-install] $Message"
 }
 
 function Get-Architecture {
@@ -28,7 +28,7 @@ function Get-Architecture {
         "x64"   { return "amd64" }
         "amd64" { return "amd64" }
         "arm64" { return "arm64" }
-        default { throw "Arquitectura Windows no soportada: $arch" }
+        default { throw "Unsupported Windows architecture: $arch" }
     }
 }
 
@@ -47,14 +47,14 @@ function Verify-Sha256([string]$ArchivePath, [string]$ArchiveName, [string]$Chec
         }
     }
     if (-not $expected) {
-        throw "No se encontró checksum SHA-256 para $ArchiveName en checksums.txt"
+        throw "SHA-256 checksum not found for $ArchiveName in checksums.txt"
     }
 
     $actual = (Get-FileHash -Path $ArchivePath -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($actual -ne $expected) {
-        throw "Checksum SHA-256 inválido para $ArchiveName (esperado: $expected, obtenido: $actual)"
+        throw "Invalid SHA-256 checksum for $ArchiveName (expected: $expected, got: $actual)"
     }
-    Write-Info "sha256 verificado ($ArchiveName)"
+    Write-Info "sha256 verified ($ArchiveName)"
 }
 
 function Add-ToUserPath([string]$Dir) {
@@ -66,7 +66,7 @@ function Add-ToUserPath([string]$Dir) {
     if ($entries -notcontains $Dir) {
         $newPath = ($entries + $Dir) -join ";"
         [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
-        Write-Info "añadido $Dir al PATH del usuario"
+        Write-Info "added $Dir to user PATH"
     }
     if (($env:Path -split ";") -notcontains $Dir) {
         $env:Path = "$Dir;$env:Path"
@@ -74,31 +74,31 @@ function Add-ToUserPath([string]$Dir) {
 }
 
 $Arch = Get-Architecture
-$TmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("gnofy-install-" + [System.Guid]::NewGuid().ToString("N"))
+$TmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("smelt-install-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $TmpDir -Force | Out-Null
 
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
     if ($Version -eq "latest") {
-        Write-Info "consultando última versión en $BaseUrl/latest.txt"
+        Write-Info "checking latest version at $BaseUrl/latest.txt"
         $Version = (Invoke-RestMethod -Uri "$BaseUrl/latest.txt" -UseBasicParsing).ToString().Trim()
         if (-not $Version) {
-            throw "latest.txt vacío"
+            throw "latest.txt is empty"
         }
     }
 
-    $ArchiveName  = "gnofy_windows_${Arch}.zip"
-    $ArchiveUrl   = "$BaseUrl/$Version/$ArchiveName"
-    $ChecksumsUrl = "$BaseUrl/$Version/checksums.txt"
-    $ArchivePath  = Join-Path $TmpDir $ArchiveName
+    $ArchiveName   = "smelt_windows_${Arch}.zip"
+    $ArchiveUrl    = "$BaseUrl/$Version/$ArchiveName"
+    $ChecksumsUrl  = "$BaseUrl/$Version/checksums.txt"
+    $ArchivePath   = Join-Path $TmpDir $ArchiveName
     $ChecksumsPath = Join-Path $TmpDir "checksums.txt"
 
-    Write-Info "instalando gnofy $Version (windows/$Arch) en $InstallDir"
-    Write-Info "descargando $ArchiveUrl"
+    Write-Info "installing smelt $Version (windows/$Arch) into $InstallDir"
+    Write-Info "downloading $ArchiveUrl"
     Invoke-WebRequest -Uri $ArchiveUrl -OutFile $ArchivePath -UseBasicParsing
 
-    Write-Info "descargando checksums.txt"
+    Write-Info "downloading checksums.txt"
     Invoke-WebRequest -Uri $ChecksumsUrl -OutFile $ChecksumsPath -UseBasicParsing
     Verify-Sha256 -ArchivePath $ArchivePath -ArchiveName $ArchiveName -ChecksumsPath $ChecksumsPath
 
@@ -107,22 +107,22 @@ try {
 
     $ExtractedBin = Join-Path $TmpDir $BinName
     if (-not (Test-Path $ExtractedBin)) {
-        throw "El archivo descargado no contiene '$BinName'"
+        throw "Downloaded archive does not contain '$BinName'"
     }
 
     $TargetBin = Join-Path $InstallDir $BinName
     Move-Item -Path $ExtractedBin -Destination $TargetBin -Force
     Add-ToUserPath -Dir $InstallDir
 
-    Write-Info "instalado en $TargetBin"
+    Write-Info "installed at $TargetBin"
     & $TargetBin version
 
     Write-Host ""
-    Write-Host "Primeros pasos (reinicia tu terminal si PATH no se actualiza automáticamente):"
-    Write-Host "  gnofy analyze .\contracts                  Auditar migrabilidad Solidity -> Gno"
-    Write-Host "  gnofy convert --idiomatic .\Token.sol      Transpilar a Gno idiomático (GRC-20 / Render)"
-    Write-Host "  gnofy verify .\out                         Validar con gno test"
-    Write-Host "  https://gnofy.xyz"
+    Write-Host "Quick start (restart your terminal if PATH does not refresh automatically):"
+    Write-Host "  smelt analyze .\contracts                  Audit Solidity -> Gno migrability"
+    Write-Host "  smelt convert --idiomatic .\Token.sol      Transpile to idiomatic Gno (GRC-20 / Render)"
+    Write-Host "  smelt verify .\out                         Verify with gno test"
+    Write-Host "  https://smeltcli.xyz"
     Write-Host ""
 } finally {
     if (Test-Path $TmpDir) {

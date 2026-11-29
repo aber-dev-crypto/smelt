@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gnofy-xyz/gnofy/internal/ai"
-	gnogen "github.com/gnofy-xyz/gnofy/internal/codegen/gno"
-	"github.com/gnofy-xyz/gnofy/internal/frontend/solc"
-	"github.com/gnofy-xyz/gnofy/internal/pipeline"
-	"github.com/gnofy-xyz/gnofy/internal/verify"
+	"github.com/aber-dev-crypto/smelt/internal/ai"
+	gnogen "github.com/aber-dev-crypto/smelt/internal/codegen/gno"
+	"github.com/aber-dev-crypto/smelt/internal/frontend/solc"
+	"github.com/aber-dev-crypto/smelt/internal/pipeline"
+	"github.com/aber-dev-crypto/smelt/internal/verify"
 )
 
 type mockVerifier struct {
@@ -30,7 +30,7 @@ func TestRepairLoopSucceedsOnSecondAttemptAndLocks(t *testing.T) {
 
 	tmp := t.TempDir()
 	outDir := filepath.Join(tmp, "out")
-	lockPath := filepath.Join(tmp, "gnofy.lock")
+	lockPath := filepath.Join(tmp, "smelt.lock")
 
 	aiCalls := 0
 	resolver := ai.HoleResolverFunc(func(_ context.Context, req ai.HoleRequest) (ai.HoleResolution, error) {
@@ -88,13 +88,13 @@ func TestRepairLoopSucceedsOnSecondAttemptAndLocks(t *testing.T) {
 		t.Fatalf("esperaba Verified=true en 2 intentos, got verified=%v attempts=%d", res.Verified, res.Attempts)
 	}
 
-	// Verificar que gnofy.lock se guardó con entradas verificadas
+	// Verify smelt.lock was saved with verified entries
 	lf, err := ai.LoadLockfile(lockPath)
 	if err != nil {
 		t.Fatalf("LoadLockfile: %v", err)
 	}
 	if len(lf.Entries) == 0 {
-		t.Fatalf("esperaba entradas en gnofy.lock")
+		t.Fatalf("expected entries in smelt.lock")
 	}
 	for _, e := range lf.Entries {
 		if !e.Verified {
@@ -120,7 +120,7 @@ func TestRepairLoopSucceedsOnSecondAttemptAndLocks(t *testing.T) {
 		t.Fatalf("Convert #2 failed: %v", err)
 	}
 	if aiCalls != callsBefore || res2.FromLock == 0 || res2.FromAI != 0 {
-		t.Fatalf("esperaba cache hit total desde gnofy.lock, callsBefore=%d callsAfter=%d fromLock=%d fromAI=%d",
+		t.Fatalf("expected full cache hit from smelt.lock, callsBefore=%d callsAfter=%d fromLock=%d fromAI=%d",
 			callsBefore, aiCalls, res2.FromLock, res2.FromAI)
 	}
 }
@@ -132,7 +132,7 @@ func TestRepairLoopFallsBackToStubsWhenAIFails(t *testing.T) {
 
 	tmp := t.TempDir()
 	outDir := filepath.Join(tmp, "out")
-	lockPath := filepath.Join(tmp, "gnofy.lock")
+	lockPath := filepath.Join(tmp, "smelt.lock")
 
 	alwaysBroken := ai.HoleResolverFunc(func(_ context.Context, _ ai.HoleRequest) (ai.HoleResolution, error) {
 		return ai.HoleResolution{
@@ -163,26 +163,26 @@ func TestRepairLoopFallsBackToStubsWhenAIFails(t *testing.T) {
 	if !res.FellBackToStubs {
 		t.Fatalf("esperaba FellBackToStubs=true")
 	}
-	// Confirmar que el archivo en disco quedó revertido a TODO(gnofy) seguro y gnofy.lock NO se contaminó
+	// Confirm file on disk reverted to safe TODO(smelt) and smelt.lock was NOT polluted
 	raw, err := os.ReadFile(filepath.Join(outDir, "unsupportedyul.gno"))
 	if err != nil {
 		t.Fatalf("read fallback file: %v", err)
 	}
-	if !strings.Contains(string(raw), "TODO(gnofy)") {
-		t.Fatalf("esperaba revert a stub TODO(gnofy) en disco:\n%s", string(raw))
+	if !strings.Contains(string(raw), "TODO(smelt)") {
+		t.Fatalf("expected revert to TODO(smelt) stub on disk:\n%s", string(raw))
 	}
 	if _, err := os.Stat(lockPath); !errors.Is(err, os.ErrNotExist) {
-		t.Fatalf("gnofy.lock no debería crearse con resoluciones no verificadas")
+		t.Fatalf("smelt.lock should not be created with unverified resolutions")
 	}
 }
 
 func TestConvertAIAssistAlwaysVerifiesAndAnnotates(t *testing.T) {
 	if _, err := solc.ResolveBinary(""); err != nil {
-		t.Skipf("solc/solcjs no disponible: %v", err)
+		t.Skipf("solc/solcjs unavailable: %v", err)
 	}
 
 	outDir := t.TempDir()
-	lockPath := filepath.Join(t.TempDir(), "gnofy.lock")
+	lockPath := filepath.Join(t.TempDir(), "smelt.lock")
 
 	resolver := ai.HoleResolverFunc(func(_ context.Context, req ai.HoleRequest) (ai.HoleResolution, error) {
 		if req.Hole.Reason == "UNSUPPORTED_YUL" {
@@ -231,8 +231,8 @@ func TestConvertAIAssistAlwaysVerifiesAndAnnotates(t *testing.T) {
 	src := string(raw)
 	for _, want := range []string{
 		`"chain/runtime"`,
-		"BEGIN gnofy-ai",
-		"END gnofy-ai",
+		"BEGIN smelt-ai",
+		"END smelt-ai",
 		"runtime.ChainHeight()",
 	} {
 		if !strings.Contains(src, want) {

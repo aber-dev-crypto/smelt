@@ -23,9 +23,9 @@ func TestSimpleERC20StrictFlow(cur realm, t *testing.T) {
 
 	// 1. Init como owner/desplegador
 	testing.SetRealm(testing.NewUserRealm(ownerAddr))
-	Init(cross(cur), "GnofyToken", "GNOF", U256FromU64(1000))
+	Init(cross(cur), "SmeltToken", "SMLT", U256FromU64(1000))
 
-	if Name() != "GnofyToken" || Symbol() != "GNOF" || Decimals() != 18 {
+	if Name() != "SmeltToken" || Symbol() != "SMLT" || Decimals() != 18 {
 		t.Fatalf("metadata mismatch: %s / %s / %d", Name(), Symbol(), Decimals())
 	}
 	if !TotalSupply().Eq(U256FromU64(1000)) || !BalanceOf(ownerAddr).Eq(U256FromU64(1000)) {

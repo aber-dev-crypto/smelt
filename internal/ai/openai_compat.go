@@ -67,7 +67,7 @@ type chatResponse struct {
 	} `json:"error,omitempty"`
 }
 
-const gnoSystemPrompt = `You are gnofy's surgical Solidity-to-Gno compiler assistant.
+const gnoSystemPrompt = `You are smelt's surgical Solidity-to-Gno compiler assistant.
 Translate ONLY the provided Solidity/Yul snippet into valid Gno statements (strictly Go 1.17 specification + Gno v1.8 stdlib).
 
 STRICT RULES:
@@ -102,7 +102,7 @@ func (r *OpenAICompatResolver) Resolve(ctx context.Context, req HoleRequest) (Ho
 		},
 	})
 	if err != nil {
-		return HoleResolution{}, fmt.Errorf("serializando petición IA: %w", err)
+		return HoleResolution{}, fmt.Errorf("marshaling AI request: %w", err)
 	}
 
 	url := strings.TrimRight(r.cfg.Endpoint, "/")
@@ -111,7 +111,7 @@ func (r *OpenAICompatResolver) Resolve(ctx context.Context, req HoleRequest) (Ho
 	}
 	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
 	if err != nil {
-		return HoleResolution{}, fmt.Errorf("creando petición HTTP IA: %w", err)
+		return HoleResolution{}, fmt.Errorf("creating AI HTTP request: %w", err)
 	}
 	httpReq.Header.Set("Content-Type", "application/json")
 	if r.cfg.APIKey != "" {
@@ -120,32 +120,32 @@ func (r *OpenAICompatResolver) Resolve(ctx context.Context, req HoleRequest) (Ho
 
 	resp, err := r.client.Do(httpReq)
 	if err != nil {
-		return HoleResolution{}, fmt.Errorf("llamando endpoint IA %s: %w", url, err)
+		return HoleResolution{}, fmt.Errorf("calling AI endpoint %s: %w", url, err)
 	}
 	defer resp.Body.Close()
 
 	raw, err := io.ReadAll(io.LimitReader(resp.Body, 2<<20))
 	if err != nil {
-		return HoleResolution{}, fmt.Errorf("leyendo respuesta IA: %w", err)
+		return HoleResolution{}, fmt.Errorf("reading AI response: %w", err)
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return HoleResolution{}, fmt.Errorf("endpoint IA respondió HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(raw)))
+		return HoleResolution{}, fmt.Errorf("AI endpoint returned HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(raw)))
 	}
 
 	var parsed chatResponse
 	if err := json.Unmarshal(raw, &parsed); err != nil {
-		return HoleResolution{}, fmt.Errorf("parseando JSON de IA: %w", err)
+		return HoleResolution{}, fmt.Errorf("parsing AI JSON: %w", err)
 	}
 	if parsed.Error != nil && parsed.Error.Message != "" {
-		return HoleResolution{}, fmt.Errorf("error devuelto por modelo IA: %s", parsed.Error.Message)
+		return HoleResolution{}, fmt.Errorf("AI model returned error: %s", parsed.Error.Message)
 	}
 	if len(parsed.Choices) == 0 {
-		return HoleResolution{}, fmt.Errorf("respuesta IA sin choices")
+		return HoleResolution{}, fmt.Errorf("AI response contained no choices")
 	}
 
 	code := StripCodeFences(parsed.Choices[0].Message.Content)
 	if code == "" {
-		return HoleResolution{}, fmt.Errorf("respuesta IA vacía para hueco %s", req.Hole.ID)
+		return HoleResolution{}, fmt.Errorf("empty AI response for hole %s", req.Hole.ID)
 	}
 
 	model := parsed.Model

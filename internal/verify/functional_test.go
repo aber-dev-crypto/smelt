@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	gnogen "github.com/gnofy-xyz/gnofy/internal/codegen/gno"
-	"github.com/gnofy-xyz/gnofy/internal/frontend/solc"
-	"github.com/gnofy-xyz/gnofy/internal/pipeline"
-	"github.com/gnofy-xyz/gnofy/internal/verify"
+	gnogen "github.com/aber-dev-crypto/smelt/internal/codegen/gno"
+	"github.com/aber-dev-crypto/smelt/internal/frontend/solc"
+	"github.com/aber-dev-crypto/smelt/internal/pipeline"
+	"github.com/aber-dev-crypto/smelt/internal/verify"
 )
 
 func resolveGnoBinary(t *testing.T) string {

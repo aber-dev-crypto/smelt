@@ -27,9 +27,9 @@ func TestSimpleERC20IdiomaticGRC20Flow(cur realm, t *testing.T) {
 	})
 
 	testing.SetRealm(testing.NewUserRealm(ownerAddr))
-	Init(cross(cur), "GnofyToken", "GNOF", 1000)
+	Init(cross(cur), "SmeltToken", "SMLT", 1000)
 
-	if Name() != "GnofyToken" || Symbol() != "GNOF" || Decimals() != 18 {
+	if Name() != "SmeltToken" || Symbol() != "SMLT" || Decimals() != 18 {
 		t.Fatalf("metadata mismatch: %s / %s / %d", Name(), Symbol(), Decimals())
 	}
 	if TotalSupply() != 1000 || BalanceOf(ownerAddr) != 1000 {
@@ -74,7 +74,7 @@ func TestSimpleERC20IdiomaticGRC20Flow(cur realm, t *testing.T) {
 
 	// Render() nativo de GRC-20
 	rendered := Render("")
-	if !strings.Contains(rendered, "GnofyToken") || !strings.Contains(rendered, "GNOF") {
+	if !strings.Contains(rendered, "SmeltToken") || !strings.Contains(rendered, "SMLT") {
 		t.Fatalf("unexpected RenderHome output: %s", rendered)
 	}
 }

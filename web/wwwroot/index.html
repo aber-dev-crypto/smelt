@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gnofy — Solidity in, Gno out</title>
-<meta name="description" content="gnofy is a deterministic transpiler from Solidity smart contracts to native gno.land realms.">
+<title>Smelt — Refine Solidity into native Gno</title>
+<meta name="description" content="Smelt is a deterministic transpiler from Solidity smart contracts to native gno.land realms.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#050605">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://gnofy.xyz/">
-<meta property="og:title" content="gnofy — Solidity in, Gno out">
+<meta property="og:url" content="https://smeltcli.xyz/">
+<meta property="og:title" content="Smelt — Refine Solidity into native Gno">
 <meta property="og:description" content="Deterministic transpiler from Solidity smart contracts to native gno.land realms. Same input, same output, byte for byte.">
-<meta property="og:image" content="https://gnofy.xyz/og.png">
+<meta property="og:image" content="https://smeltcli.xyz/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://gnofy.xyz/og.png">
+<meta name="twitter:image" content="https://smeltcli.xyz/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -99,8 +99,30 @@ section{position:relative;padding:120px 0;border-top:1px solid var(--faint)}
 .h small{display:block;font-size:12px;color:var(--gno);letter-spacing:.2em;margin-bottom:12px;text-shadow:none}
 .sub{max-width:62ch;color:var(--dim)}
 
+/* ---------- live onyx deployments ---------- */
+.onyx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.onyx-card{display:block;text-decoration:none;border:1px solid var(--faint);background:var(--bg2);padding:20px 18px;position:relative;transition:border-color .15s,box-shadow .15s}
+.onyx-card:hover{border-color:var(--gno-hot);box-shadow:0 0 0 1px var(--gno-hot),0 0 36px rgba(143,245,210,.16)}
+.onyx-card .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+.onyx-card .live{color:var(--gno-hot)}.onyx-card .live::before{content:"● ";animation:pulse 1.6s infinite}
+.onyx-card h3{font-size:18px;color:#eafff7;margin:10px 0 6px}
+.onyx-card .path{display:inline-block;font-size:12px;color:var(--sol);background:rgba(168,146,244,.08);border:1px solid rgba(168,146,244,.25);padding:2px 8px;margin-bottom:10px}
+.onyx-card p{font-size:12px;color:var(--dim);line-height:1.55}
+.onyx-card .go{display:inline-block;margin-top:12px;font-size:12px;color:var(--gno-hot);font-weight:700}
+
+/* ---------- playground controls ---------- */
+.pg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.pg-tab{font:700 12px var(--mono);padding:8px 13px;border:1px solid var(--faint);background:var(--bg2);color:var(--dim);cursor:pointer;text-transform:none;letter-spacing:.02em}
+.pg-tab:hover{border-color:var(--gno);color:var(--ink)}
+.pg-tab.on{border-color:var(--gno-hot);background:rgba(143,245,210,.12);color:var(--gno-hot)}
+.pg-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;border:1px solid var(--faint);background:var(--bg2);font-size:12px}
+.pg-meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--dim)}
+.pg-meta b{color:var(--gno-hot)}.pg-meta .w{color:var(--warn)}.pg-meta .s{color:var(--sol)}
+.pg-live{color:var(--gno-hot);text-decoration:none;border:1px solid var(--gno);padding:3px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.pg-live:hover{background:var(--gno-hot);color:#000}
+
 /* ---------- transpile split ---------- */
-.split{display:grid;grid-template-columns:1fr 64px 1fr;margin-top:48px;border:1px solid var(--faint);position:relative;background:var(--bg2)}
+.split{display:grid;grid-template-columns:1fr 64px 1fr;margin-top:14px;border:1px solid var(--faint);position:relative;background:var(--bg2)}
 .pane{position:relative;overflow:hidden}
 .pane .t{display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--faint);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
 .pane pre{padding:16px 14px;font-size:13px;line-height:1.65;min-height:470px;white-space:pre}
@@ -127,7 +149,7 @@ section{position:relative;padding:120px 0;border-top:1px solid var(--faint)}
 .pass.hole h3{color:var(--warn)}
 
 /* ---------- commands ---------- */
-.cmds{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.cmds{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
 .cmd{border:1px solid var(--faint);padding:0;background:var(--bg2);position:relative}
 .cmd .top{padding:10px 14px;border-bottom:1px solid var(--faint);color:var(--gno-hot);font-weight:700}
 .cmd .top span{color:var(--dim);font-weight:400}
@@ -176,7 +198,7 @@ header.bar .ghl i{font-style:normal;color:var(--dim)}header.bar .ghl:hover i{col
   .hero-ui{grid-template-columns:1fr}
   .split{grid-template-columns:1fr}.mid{writing-mode:horizontal-tb;flex-direction:row;padding:8px;border:0;border-top:1px solid var(--faint);border-bottom:1px solid var(--faint)}
   .passes{grid-template-columns:repeat(2,1fr)}.pass{border-bottom:1px solid var(--faint)}
-  .cmds,.os{grid-template-columns:1fr}.os a{border-right:0;border-bottom:1px solid var(--gno)}
+  .cmds,.os,.onyx-grid{grid-template-columns:1fr}.os a{border-right:0;border-bottom:1px solid var(--gno)}
   header.bar nav{display:none}
   .wrap{padding:0 16px}
   .pane pre{font-size:11px;overflow-x:auto}
@@ -242,8 +264,8 @@ header.bar .ghl i{font-style:normal;color:var(--dim)}header.bar .ghl:hover i{col
 
 <main id="app" class="flicker" style="visibility:hidden">
 <header class="bar">
-  <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,.5 4,14.5 16,14.5" fill="#a892f4"/><polygon points="16,.5 28,14.5 16,14.5" fill="#6f58c9"/><rect x="2" y="15.5" width="28" height="1.6" fill="#8ff5d2"/><rect x="8" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="18" width="3" height="3" fill="#60ab96"/><rect x="16" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="20" y="18" width="3" height="3" fill="#60ab96"/><rect x="10" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="14" y="22" width="3" height="3" fill="#60ab96"/><rect x="18" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="26" width="3" height="3" fill="#60ab96"/><rect x="16" y="26" width="3" height="3" fill="#8ff5d2"/><rect x="14.5" y="29" width="3" height="3" fill="#60ab96"/></svg><b>gnofy</b> :: tty0 :: <span id="clock">--:--:--</span> <span class="blink">█</span></div>
-  <div class="right"><nav><a href="#transpile">[01] transpile</a><a href="#pipeline">[02] pipeline</a><a href="#cli">[03] cli</a><a href="#source">[04] source</a><a href="#download">[05] download</a></nav><a class="ghl" href="https://github.com/gnofy-xyz/gnofy" target="_blank" rel="noopener">github <i id="ghstars"></i>↗</a></div>
+  <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,.5 4,14.5 16,14.5" fill="#a892f4"/><polygon points="16,.5 28,14.5 16,14.5" fill="#6f58c9"/><rect x="2" y="15.5" width="28" height="1.6" fill="#8ff5d2"/><rect x="8" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="18" width="3" height="3" fill="#60ab96"/><rect x="16" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="20" y="18" width="3" height="3" fill="#60ab96"/><rect x="10" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="14" y="22" width="3" height="3" fill="#60ab96"/><rect x="18" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="26" width="3" height="3" fill="#60ab96"/><rect x="16" y="26" width="3" height="3" fill="#8ff5d2"/><rect x="14.5" y="29" width="3" height="3" fill="#60ab96"/></svg><b>smelt</b> :: tty0 :: <span id="clock">--:--:--</span> <span class="blink">█</span></div>
+  <div class="right"><nav><a href="#onyx">[00] onyx live</a><a href="#transpile">[01] playground</a><a href="#pipeline">[02] pipeline</a><a href="#cli">[03] cli</a><a href="#source">[04] source</a><a href="#download">[05] download</a></nav><a class="ghl" href="https://github.com/aber-dev-crypto/smelt" target="_blank" rel="noopener">github <i id="ghstars"></i>↗</a></div>
 </header>
 
 <section id="hero" style="border:0;padding:0">
@@ -251,15 +273,15 @@ header.bar .ghl i{font-style:normal;color:var(--dim)}header.bar .ghl:hover i{col
   <div class="scroll-hint">MOUSE → perturb the AST<br>CLICK → re-transpile<br>SCROLL ↓</div>
   <div class="hero-ui">
     <div>
-      <span class="tag">deterministic transpiler · v0.1</span>
-      <p class="lede">Your <span class="sol">Solidity</span> contract, recompiled as a <span class="gno">native gno.land realm</span>. No emulated EVM. Same input → same output, byte for byte.</p>
+      <span class="tag">deterministic transpiler · v0.5 · live on onyx-1</span>
+      <p class="lede">Refine your <span class="sol">Solidity</span> contracts into <span class="gno">native gno.land realms</span>. No emulated EVM. Same input → same output, byte for byte.</p>
     </div>
     <div class="install">
-      <code id="inst">curl -sSfL https://gnofy.xyz/install.sh | sh</code>
+      <code id="inst">curl -sSfL https://smeltcli.xyz/install.sh | sh</code>
       <div class="btns">
-        <a class="btn primary" href="#download">↓ download</a>
+        <a class="btn primary" href="https://onyx.testnets.gno.land/r/nym-smelt001/portbook" target="_blank" rel="noopener">● open portbook (onyx) ↗</a>
         <button class="btn" id="copy">copy</button>
-        <a class="btn" href="#transpile">see it run</a>
+        <a class="btn" href="#transpile">playground</a>
       </div>
     </div>
   </div>
@@ -267,14 +289,61 @@ header.bar .ghl i{font-style:normal;color:var(--dim)}header.bar .ghl:hover i{col
 
 <div class="ticker"><div id="tk"></div></div>
 
+<section id="onyx">
+  <div class="wrap">
+    <h2 class="h"><small>[00] // live on gno.land testnet</small>Running on Onyx (onyx-1).</h2>
+    <p class="sub">Don't take a CLI's word for it — interact with Smelt's shared on-chain runtime, migration registry, and transpiled Solidity realms live in <span style="color:var(--gno-hot)">gnoweb</span> using <span style="color:var(--sol)">Adena Wallet</span>.</p>
+    <div class="onyx-grid">
+      <a class="onyx-card" href="https://onyx.testnets.gno.land/r/nym-smelt001/portbook" target="_blank" rel="noopener">
+        <div class="top"><span>core realm · registry &amp; votes</span><span class="live">live on onyx-1</span></div>
+        <h3>Smelt PortBook</h3>
+        <span class="path">gno.land/r/nym-smelt001/portbook</span>
+        <p>On-chain directory of Solidity → Gno migrations with SHA-256 provenance, analyzer scores, and a community request &amp; voting board with 1-click Adena txlinks.</p>
+        <span class="go">open in gnoweb ↗</span>
+      </a>
+      <a class="onyx-card" href="https://onyx.testnets.gno.land/p/nym-smelt001/solrt" target="_blank" rel="noopener">
+        <div class="top"><span>shared pure package · runtime</span><span class="live">live on onyx-1</span></div>
+        <h3>solrt — Pure-Gno EVM Runtime</h3>
+        <span class="path">gno.land/p/nym-smelt001/solrt</span>
+        <p>Reusable on-chain package providing 256-bit checked <code>U256</code>, 512-bit <code>MulDiv</code>, exact-width signed/unsigned overflow guards, AVL <code>OrderedMap</code>, and ERC-20 adapters.</p>
+        <span class="go">inspect package ↗</span>
+      </a>
+      <a class="onyx-card" href="https://onyx.testnets.gno.land/r/nym-smelt001/disperse" target="_blank" rel="noopener">
+        <div class="top"><span>transpiled utility · imports solrt</span><span class="live">live on onyx-1</span></div>
+        <h3>BatchDisperse</h3>
+        <span class="path">gno.land/r/nym-smelt001/disperse</span>
+        <p>Atomic multi-recipient <code>ugnot</code> batch sender refined from <code>BatchDisperse.sol</code> and linked directly to the shared on-chain <code>p/nym-smelt001/solrt</code> package.</p>
+        <span class="go">try disperse in gnoweb ↗</span>
+      </a>
+      <a class="onyx-card" href="https://onyx.testnets.gno.land/r/nym-smelt001/demo_grc20" target="_blank" rel="noopener">
+        <div class="top"><span>idiomatic --idiomatic · grc-20</span><span class="live">live on onyx-1</span></div>
+        <h3>Demo GRC-20 ($SMLT) + Faucet</h3>
+        <span class="path">gno.land/r/nym-smelt001/demo_grc20</span>
+        <p><code>SimpleERC20.sol</code> compiled idiomatically to native <code>p/nt/grc20/v0</code> + <code>p/nt/ownable/v0</code> (zero runtime overhead) with a 1-click testnet Faucet.</p>
+        <span class="go">claim 1,000 $SMLT ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="transpile">
   <div class="wrap">
-    <h2 class="h"><small>[01] // live transpile</small>Counter.sol → counter.gno</h2>
-    <p class="sub">The AST resolved by <span style="color:var(--sol)">solc --standard-json</span> runs through deterministic passes and is emitted as Go 1.17 + the Gno stdlib. Readable. Auditable. Composable on-chain.</p>
+    <h2 class="h"><small>[01] // interactive playground</small><span id="pgtitle">Counter.sol → counter.gno</span></h2>
+    <p class="sub">Pick a real Solidity contract from Smelt's test corpus to inspect its <span style="color:var(--sol)">smelt analyze</span> report and byte-accurate Gno 1.17 output across strict, idiomatic, C3 inheritance, and surgical AI modes.</p>
+    <div class="pg-tabs" id="pgtabs">
+      <button class="pg-tab on" data-k="counter">Counter.sol · strict</button>
+      <button class="pg-tab" data-k="grc20">SimpleERC20.sol · --idiomatic</button>
+      <button class="pg-tab" data-k="disperse">BatchDisperse.sol · --ai=assist</button>
+      <button class="pg-tab" data-k="vault">OwnedVault.sol · C3 inherit</button>
+    </div>
+    <div class="pg-bar">
+      <div class="pg-meta" id="pgmeta"></div>
+      <a class="pg-live" id="pglive" href="https://onyx.testnets.gno.land/r/nym-smelt001/portbook" target="_blank" rel="noopener">view live on onyx ↗</a>
+    </div>
     <div class="split" id="split">
-      <div class="pane sol"><div class="t"><span>● contracts/Counter.sol</span><span>solidity ^0.8.20</span></div><pre id="solcode"></pre><div class="beam" id="beamL"></div></div>
-      <div class="mid"><span class="arrow">▶</span>gnofy convert</div>
-      <div class="pane gno"><div class="t"><span>● r/counter/counter.gno</span><span id="gstat">waiting…</span></div><pre id="gnocode"></pre><div class="beam" id="beamR"></div></div>
+      <div class="pane sol"><div class="t"><span id="solhdr">● contracts/Counter.sol</span><span id="solver">solidity ^0.8.20</span></div><pre id="solcode"></pre><div class="beam" id="beamL"></div></div>
+      <div class="mid"><span class="arrow">▶</span><span id="midcmd">smelt convert</span></div>
+      <div class="pane gno"><div class="t"><span id="gnohdr">● r/counter/counter.gno</span><span id="gstat">waiting…</span></div><pre id="gnocode"></pre><div class="beam" id="beamR"></div></div>
     </div>
   </div>
 </section>
@@ -282,40 +351,45 @@ header.bar .ghl i{font-style:normal;color:var(--dim)}header.bar .ghl:hover i{col
 <section id="pipeline">
   <div class="wrap">
     <h2 class="h"><small>[02] // pipeline</small>Six passes. Zero magic.</h2>
-    <p class="sub">Anything without a 1:1 equivalent (assembly, Yul) is isolated as a <span style="color:var(--warn)">Hole</span> node. By default: a safe TODO stub. With <span style="color:var(--gno-hot)">--ai=assist</span>: it gets resolved, validated with gno test and pinned in gnofy.lock.</p>
+    <p class="sub">Anything without a 1:1 equivalent (assembly, Yul) is isolated as a <span style="color:var(--warn)">Hole</span> node. By default: a safe TODO stub. With <span style="color:var(--gno-hot)">--ai=assist</span>: it gets resolved, validated with gno test and pinned in smelt.lock.</p>
     <div class="passes" id="passes">
       <div class="pass"><span class="i">00</span><h3>solc</h3><p>Typed AST via standard-json. Inheritance and types resolved.</p><div class="bar"></div></div>
       <div class="pass"><span class="i">01</span><h3>c3flatten</h3><p>C3 linearization: virtual, override, super.</p><div class="bar"></div></div>
       <div class="pass"><span class="i">02</span><h3>modifiers</h3><p>Deterministic inline expansion of modifiers.</p><div class="bar"></div></div>
       <div class="pass"><span class="i">03</span><h3>types</h3><p>uint256 → u256 checked. mapping → avl.Tree.</p><div class="bar"></div></div>
       <div class="pass"><span class="i">04</span><h3>crossing</h3><p>msg.sender → runtime.PreviousRealm(). cur realm.</p><div class="bar"></div></div>
-      <div class="pass hole"><span class="i">05</span><h3>hole?</h3><p>assembly{} → TODO stub, or --ai=assist + gnofy.lock.</p><div class="bar"></div></div>
+      <div class="pass hole"><span class="i">05</span><h3>hole?</h3><p>assembly{} → TODO stub, or --ai=assist + smelt.lock.</p><div class="bar"></div></div>
     </div>
   </div>
 </section>
 
 <section id="cli">
   <div class="wrap">
-    <h2 class="h"><small>[03] // cli</small>analyze · convert · verify</h2>
+    <h2 class="h"><small>[03] // cli</small>analyze · convert · verify · deploy</h2>
     <div class="cmds">
-      <div class="cmd"><div class="top">analyze <span>./contracts</span></div><pre>CONTRACT          AUTO  WARN  HOLE  SCORE
-Counter.sol        14     0     0  100%
-SimpleERC20.sol    61     2     0   97%
-UnsupportedYul.sol  9     1     3   69%
-────────────────────────────────────────
-coverage: 91.4%  deterministic ✓</pre></div>
-      <div class="cmd"><div class="top">convert <span>Counter.sol -o r/counter</span></div><pre>✓ solc      0.8.20  ast ok
-✓ ir        3 funcs · 1 event
-✓ passes    6/6
-✓ codegen   counter.gno
-✓ codegen   counter_test.gno
+      <div class="cmd"><div class="top">smelt analyze <span>./contracts</span></div><pre>CONTRACT          FUNCS  WARN  HOLE  DETERMINISTIC
+Counter.sol        3/3     0     0   100.0%
+SimpleERC20.sol    7/7     1     0   100.0%  (GRC-20)
+BatchDisperse.sol  5/5     2     5   --ai=assist
+──────────────────────────────────────────────────
+ready for deterministic or verified hybrid build ✓</pre></div>
+      <div class="cmd"><div class="top">smelt convert <span>--idiomatic SimpleERC20.sol</span></div><pre>✓ solc      0.8.28  ast ok
+✓ ir        ERC-20 + Ownable detected
+✓ passes    c3 · modifiers · crossing · standards
+✓ codegen   simpleerc20.gno (p/nt/grc20/v0)
+✓ codegen   simpleerc20_test.gno
 ✓ codegen   gnomod.toml
-sha256 8f1c…e2a0  (stable)</pre></div>
-      <div class="cmd"><div class="top">verify <span>./out/r/counter</span></div><pre>=== RUN   TestIncrement
---- PASS: TestIncrement (0.00s)
-=== RUN   TestDecrementUnderflow
---- PASS: TestDecrementUnderflow (0.00s)
-ok      gno.land/r/counter  0.42s</pre></div>
+deterministic · zero network calls ✓</pre></div>
+      <div class="cmd"><div class="top">smelt verify <span>./out/simpleerc20</span></div><pre>=== RUN   TestSimpleERC20IdiomaticGRC20Flow
+--- PASS: TestSimpleERC20IdiomaticGRC20Flow (0.01s)
+ok      gno.land/r/nym-smelt001/demo_grc20  1.56s</pre></div>
+      <div class="cmd"><div class="top">smelt deploy <span>./gno/r/portbook --network onyx</span></div><pre>smelt deploy (onyx / onyx-1)
+  pkgpath : gno.land/r/nym-smelt001/portbook
+  gnoweb  : https://onyx.testnets.gno.land/r/nym-smelt001/portbook
+
+gnokey maketx addpkg -pkgpath gno.land/r/nym-smelt001/portbook \
+  -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 \
+  -broadcast=true smelt-deployer</pre></div>
     </div>
   </div>
 </section>
@@ -323,38 +397,38 @@ ok      gno.land/r/counter  0.42s</pre></div>
 <section id="source">
   <div class="wrap">
     <h2 class="h"><small>[04] // open source</small>Don't trust. Read.</h2>
-    <p class="sub">gnofy is a public repository. A transpiler that writes your contract should be as auditable as the contract itself: every pass, every runtime helper, every line the AI is allowed to touch.</p>
+    <p class="sub">Smelt is a public repository. A transpiler that writes your contract should be as auditable as the contract itself: every pass, every runtime helper, every line the AI is allowed to touch.</p>
     <div class="src">
-      <div class="cmd"><div class="top">audit <span>github.com/gnofy-xyz/gnofy</span></div><pre id="repo"></pre></div>
+      <div class="cmd"><div class="top">audit <span>github.com/aber-dev-crypto/smelt</span></div><pre id="repo"></pre></div>
       <div class="audit">
         <div class="t">where to look</div>
-        <a href="https://github.com/gnofy-xyz/gnofy/tree/main/internal/passes" target="_blank" rel="noopener"><b>internal/passes/</b><span>deterministic IR passes: c3, modifiers, crossing, naming</span><em>↗</em></a>
-        <a href="https://github.com/gnofy-xyz/gnofy/tree/main/internal/codegen/gno" target="_blank" rel="noopener"><b>internal/codegen/gno/</b><span>the emitter. same IR → same bytes</span><em>↗</em></a>
-        <a href="https://github.com/gnofy-xyz/gnofy/tree/main/gno/p/solrt" target="_blank" rel="noopener"><b>gno/p/solrt/</b><span>U256 + OrderedMap runtime, embedded in the binary</span><em>↗</em></a>
-        <a href="https://github.com/gnofy-xyz/gnofy/tree/main/internal/ai" target="_blank" rel="noopener"><b>internal/ai/</b><span>the only network code. off unless you pass --ai</span><em>↗</em></a>
-        <a href="https://github.com/gnofy-xyz/gnofy/tree/main/testdata" target="_blank" rel="noopener"><b>testdata/</b><span>corpus + functional flows run on a real GnoVM</span><em>↗</em></a>
+        <a href="https://github.com/aber-dev-crypto/smelt/tree/main/internal/passes" target="_blank" rel="noopener"><b>internal/passes/</b><span>deterministic IR passes: c3, modifiers, crossing, naming</span><em>↗</em></a>
+        <a href="https://github.com/aber-dev-crypto/smelt/tree/main/internal/codegen/gno" target="_blank" rel="noopener"><b>internal/codegen/gno/</b><span>the emitter. same IR → same bytes</span><em>↗</em></a>
+        <a href="https://github.com/aber-dev-crypto/smelt/tree/main/gno/p/solrt" target="_blank" rel="noopener"><b>gno/p/solrt/</b><span>U256 + OrderedMap runtime, embedded in the binary</span><em>↗</em></a>
+        <a href="https://github.com/aber-dev-crypto/smelt/tree/main/internal/ai" target="_blank" rel="noopener"><b>internal/ai/</b><span>the only network code. off unless you pass --ai</span><em>↗</em></a>
+        <a href="https://github.com/aber-dev-crypto/smelt/tree/main/testdata" target="_blank" rel="noopener"><b>testdata/</b><span>corpus + functional flows run on a real GnoVM</span><em>↗</em></a>
       </div>
     </div>
     <div class="btns">
-      <a class="btn primary" href="https://github.com/gnofy-xyz/gnofy" target="_blank" rel="noopener">★ star on github</a>
+      <a class="btn primary" href="https://github.com/aber-dev-crypto/smelt" target="_blank" rel="noopener">★ star on github</a>
       <button class="btn" id="copyclone">copy git clone</button>
-      <a class="btn" href="https://github.com/gnofy-xyz/gnofy/issues" target="_blank" rel="noopener">report an issue</a>
+      <a class="btn" href="https://github.com/aber-dev-crypto/smelt/issues" target="_blank" rel="noopener">report an issue</a>
     </div>
   </div>
 </section>
 
 <section id="download">
   <div class="wrap">
-    <div class="big rgb" data-t="get gnofy_">get gnofy<span class="blink">_</span></div>
+    <div class="big rgb" data-t="get smelt_">get smelt<span class="blink">_</span></div>
     <p class="sub" style="margin-top:22px">Static binary. Requires <span style="color:var(--sol)">solc 0.8.x</span> and <span style="color:var(--gno-hot)">gno</span> on your PATH.</p>
     <div class="os" id="os">
-      <a href="/releases/v0.4.0/gnofy_linux_amd64.tar.gz" data-os="linux"><b>linux</b><small>amd64 · arm64</small></a>
-      <a href="/releases/v0.4.0/gnofy_darwin_arm64.tar.gz" data-os="mac"><b>macos</b><small>apple silicon · intel</small></a>
-      <a href="/releases/v0.4.0/gnofy_windows_amd64.zip" data-os="win"><b>windows</b><small>amd64 · arm64 · .exe</small></a>
+      <a href="/releases/v0.5.0/smelt_linux_amd64.tar.gz" data-os="linux"><b>linux</b><small>amd64 · arm64</small></a>
+      <a href="/releases/v0.5.0/smelt_darwin_arm64.tar.gz" data-os="mac"><b>macos</b><small>apple silicon · intel</small></a>
+      <a href="/releases/v0.5.0/smelt_windows_amd64.zip" data-os="win"><b>windows</b><small>amd64 · arm64 · .exe</small></a>
     </div>
   </div>
 </section>
-<footer><span>gnofy.xyz — solidity in, gno out.</span><span><a href="https://github.com/gnofy-xyz/gnofy" target="_blank" rel="noopener">github</a> · <a href="/timeline">build log</a> · EOF</span></footer>
+<footer><span>smeltcli.xyz — independent community tool (not affiliated with gno.land).</span><span><a href="https://github.com/aber-dev-crypto/smelt" target="_blank" rel="noopener">github</a> · <a href="/timeline">build log</a> · EOF</span></footer>
 </main>
 
 <script>
@@ -363,7 +437,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------------- BOOT ---------------- */
 const bootLines=[
- ['gnofy bios v0.1.0 — (c) gnofy.xyz',''],
+ ['smelt bios v0.5.0 — (c) smeltcli.xyz',''],
  ['probing toolchain…',''],
  ['  solc ........ 0.8.20+commit.a1b79de6','ok'],
  ['  gno ......... gnolang/gno@master','ok'],
@@ -373,7 +447,7 @@ const bootLines=[
  ['loading passes c3flatten modifiers types crossing naming ...','ok'],
  ['loading codegen/gno ...','ok'],
  ['ai resolver ......... off (deterministic)','w'],
- ['mounting gno.land/p/solrt ...','ok'],
+ ['mounting gno.land/p/smelt/solrt ...','ok'],
  ['',''],
  ['> ready. handing tty to user_','s'],
 ];
@@ -392,7 +466,7 @@ function runBoot(){
     if(el>=total){clearInterval(id);finishBoot()}
   },16);
 }
-function sessionStorageSafe(){try{const v=sessionStorage.getItem('gnofy-booted');sessionStorage.setItem('gnofy-booted','1');return !!v}catch(e){return false}}
+function sessionStorageSafe(){try{const v=sessionStorage.getItem('smelt-booted');sessionStorage.setItem('smelt-booted','1');return !!v}catch(e){return false}}
 function finishBoot(instant){
   const app=$('#app');app.style.visibility='visible';
   if(instant){boot.remove();return}
@@ -414,7 +488,7 @@ const cv=$('#ascii'),ctx=cv.getContext('2d');
 const off=document.createElement('canvas'),octx=off.getContext('2d',{willReadFrequently:true});
 const CH=' .:-=+*#%@';
 const GLY='{}();=+<>01solgnorealm';
-let W,H,cols,rows,cell,mask=[],mouse={x:-9e3,y:-9e3},shock=0,shockX=0,shockY=0,word='GNOFY',t0=performance.now();
+let W,H,cols,rows,cell,mask=[],mouse={x:-9e3,y:-9e3},shock=0,shockX=0,shockY=0,word='SMELT',t0=performance.now();
 function resize(){
   const dpr=Math.min(devicePixelRatio||1,2);
   W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -439,7 +513,7 @@ cv.addEventListener('touchstart',touchAt,{passive:true});
 cv.addEventListener('touchmove',touchAt,{passive:true});
 cv.addEventListener('touchend',()=>{setTimeout(()=>{mouse.x=mouse.y=-9e3},250)},{passive:true});
 cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();shock=1;shockX=e.clientX-r.left;shockY=e.clientY-r.top;
-  word=word==='GNOFY'?'.SOL→.GNO':word==='.SOL→.GNO'?'GNO.LAND':'GNOFY';setTimeout(resize,250)});
+  word=word==='SMELT'?'.SOL→.GNO':word==='.SOL→.GNO'?'GNO.LAND':'SMELT';setTimeout(resize,250)});
 function frame(now){
   const t=(now-t0)/1000;
   ctx.fillStyle='rgba(5,6,5,.55)';ctx.fillRect(0,0,W,H);
@@ -480,8 +554,16 @@ const pairs=[['uint256','solrt.U256'],['mapping(address=>uint)','avl.Tree'],['ms
 const tk=pairs.map(([a,b])=>`<i>${a}</i> <b>→</b> ${b}`).join('   ///   ');
 $('#tk').innerHTML=tk+'   ///   '+tk+'   ///   ';
 
-/* ---------------- transpile demo ---------------- */
-const SOL=`// SPDX-License-Identifier: MIT
+/* ---------------- interactive multi-contract playground ---------------- */
+const PRESETS={
+ counter:{
+  title:'Counter.sol → counter.gno',
+  solHdr:'● testdata/contracts/Counter.sol', solVer:'solidity ^0.8.20',
+  gnoHdr:'● r/counter/counter.gno', cmd:'smelt convert',
+  meta:'<span>deterministic: <b>100.0%</b> (3/3)</span><span>warns: <b>0</b></span><span>holes: <b>0</b></span><span>mode: <span class="s">strict (--ai=off)</span></span>',
+  stat:'✓ deterministic · 0 holes · gno test PASS',
+  live:'https://onyx.testnets.gno.land/r/nym-smelt001/portbook', liveLabel:'open portbook (onyx) ↗',
+  sol:`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
 contract Counter {
@@ -502,83 +584,291 @@ contract Counter {
     function get() external view returns (uint64) {
         return count;
     }
-}`;
-const GNO=`// Code generated by gnofy. DO NOT EDIT.
+}`,
+  gno:`// Code generated by smelt (Solidity -> Gno).
 package counter
 
-import (
-	"chain"
-	"chain/runtime"
-	"strconv"
-)
+import "chain"
 
 var count uint64
 
 func Increment(cur realm) {
-	count += 1
-	caller := runtime.PreviousRealm().Address()
+	count = SafeAddU64(count, 1)
 	chain.Emit("Incremented",
-		"caller", caller.String(),
-		"newCount", strconv.FormatUint(count, 10))
+		"caller", string(cur.Previous().Address()),
+		"newCount", FormatU64(count))
 }
 
 func Decrement(cur realm) {
-	if !(count > 0) {
-		panic("Counter: underflow")
-	}
-	count -= 1
+	Require((count > 0), "Counter: underflow")
+	count = SafeSubU64(count, 1)
 }
 
-func Get() uint64 { return count }`;
+func Get() uint64 { return count }
+func Count() uint64 { return count }`
+ },
+ grc20:{
+  title:'SimpleERC20.sol → native GRC-20',
+  solHdr:'● testdata/contracts/SimpleERC20.sol', solVer:'solidity ^0.8.20',
+  gnoHdr:'● r/nym-smelt001/demo_grc20', cmd:'smelt convert --idiomatic',
+  meta:'<span>deterministic: <b>100.0%</b> (7/7)</span><span>standard: <span class="s">ERC-20 → GRC-20 + Ownable</span></span><span>warns: <span class="w">1</span></span><span>holes: <b>0</b></span>',
+  stat:'✓ native p/nt/grc20/v0 · live on onyx-1',
+  live:'https://onyx.testnets.gno.land/r/nym-smelt001/demo_grc20', liveLabel:'claim $SMLT on onyx ↗',
+  sol:`// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract SimpleERC20 {
+    string public name;
+    string public symbol;
+    uint8 public constant decimals = 18;
+    address public owner;
+    mapping(address => uint256) public balanceOf;
+    mapping(address => mapping(address => uint256)) public allowance;
+
+    modifier onlyOwner() {
+        require(msg.sender == owner, "not owner");
+        _;
+    }
+
+    constructor(string memory n, string memory s, uint256 supply) {
+        name = n; symbol = s; owner = msg.sender;
+        balanceOf[msg.sender] = supply;
+    }
+
+    function transfer(address to, uint256 amt) external returns (bool) {
+        require(balanceOf[msg.sender] >= amt, "insufficient");
+        balanceOf[msg.sender] -= amt;
+        balanceOf[to] += amt;
+        return true;
+    }
+
+    function mint(address to, uint256 amt) external onlyOwner {
+        balanceOf[to] += amt;
+    }
+}`,
+  gno:`// Code generated by smelt (--idiomatic: ERC-20 -> GRC-20).
+package demo_grc20
+
+import (
+	"gno.land/p/nt/grc20/v0"
+	"gno.land/p/nt/ownable/v0"
+)
+
+var (
+	Token   *grc20.Token
+	ledger  *grc20.PrivateLedger
+	Ownable *ownable.Ownable
+)
+
+func Transfer(cur realm, to address, amount int64) bool {
+	checkErr(ledger.Transfer(cur.Previous().Address(), to, amount))
+	return true
+}
+
+func Approve(cur realm, spender address, amount int64) bool {
+	checkErr(ledger.Approve(cur.Previous().Address(), spender, amount))
+	return true
+}
+
+func Mint(cur realm, to address, amount int64) {
+	Ownable.AssertOwnedBy(cur.Previous().Address())
+	checkErr(ledger.Mint(to, amount))
+}
+
+func Render(path string) string {
+	return Token.RenderHome()
+}`
+ },
+ disperse:{
+  title:'BatchDisperse.sol → disperse.gno',
+  solHdr:'● example-sol/cryptobatch.disperse.sol', solVer:'solidity 0.8.19 · Yul',
+  gnoHdr:'● r/nym-smelt001/disperse', cmd:'smelt convert --ai=assist',
+  meta:'<span>holes: <span class="w">Yul assembly</span> → resolved &amp; verified</span><span>lockfile: <b>smelt.lock</b></span><span>runtime: <span class="s">p/nym-smelt001/solrt</span></span>',
+  stat:'✓ smelt.lock verified · live on onyx-1',
+  live:'https://onyx.testnets.gno.land/r/nym-smelt001/disperse', liveLabel:'try disperse on onyx ↗',
+  sol:`pragma solidity 0.8.19;
+
+contract BatchDisperse {
+    error LengthMismatch();
+    error ValueMismatch();
+
+    function disperseNative(
+        address[] calldata recipients,
+        uint256[] calldata amounts
+    ) external payable {
+        assembly ("memory-safe") {
+            if iszero(eq(recipients.length, amounts.length)) {
+                mstore(0x00, 0xff633a38)
+                revert(0x1c, 0x04)
+            }
+            // loop calldata & send msg.value
+            for {} lt(r, end) {} {
+                let ok := call(gas(), calldataload(r), amt, 0, 0, 0, 0)
+                if iszero(ok) { revert(0, 0) }
+            }
+        }
+    }
+}`,
+  gno:`// Code generated by smelt (--runtime-import=gno.land/p/nym-smelt001/solrt)
+package disperse
+
+import (
+	"chain"
+	"chain/banker"
+	"chain/runtime/unsafe"
+	"gno.land/p/nym-smelt001/solrt"
+)
+
+func DisperseNative(cur realm, recipients []address, amounts []solrt.U256) {
+	// BEGIN smelt-ai hole=53aa58c0cda8 source=lock
+	solrt.Require(len(recipients) == len(amounts), "LengthMismatch")
+	total := solrt.U256Zero()
+	b := banker.NewBanker(banker.BankerTypeOriginSend, cur)
+	sent := solrt.U256FromU64(uint64(unsafe.OriginSend().AmountOf("ugnot")))
+	for i := 0; i < len(recipients); i++ {
+		total = total.Add(amounts[i])
+	}
+	solrt.Require(total.Eq(sent), "ValueMismatch")
+	for i := 0; i < len(recipients); i++ {
+		amt := int64(amounts[i].Uint64())
+		b.SendCoins(cur.Address(), recipients[i],
+			chain.NewCoins(chain.NewCoin("ugnot", amt)))
+	}
+	// END smelt-ai hole=53aa58c0cda8
+}`
+ },
+ vault:{
+  title:'OwnedVault.sol → ownedvault.gno',
+  solHdr:'● testdata/contracts/OwnedVault.sol', solVer:'solidity ^0.8.20 · C3',
+  gnoHdr:'● r/ownedvault/ownedvault.gno', cmd:'smelt convert --verify',
+  meta:'<span>deterministic: <b>100.0%</b> (C3 + base ctors)</span><span>guard: <span class="s">anti-front-running deployer Init</span></span><span>holes: <b>0</b></span>',
+  stat:'✓ C3 flattened · base ctors chained',
+  live:'https://onyx.testnets.gno.land/p/nym-smelt001/solrt', liveLabel:'inspect solrt on onyx ↗',
+  sol:`pragma solidity ^0.8.20;
+
+abstract contract Owned {
+    address public owner;
+    constructor() { owner = msg.sender; }
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Owned: not owner");
+        _;
+    }
+}
+
+abstract contract Tagged {
+    string public tag;
+    constructor(string memory _tag) { tag = _tag; }
+}
+
+contract OwnedVault is Owned, Tagged {
+    uint256 public cap;
+    constructor(uint256 c) Tagged("vault-v1") { cap = c; }
+    function setCap(uint256 newCap) external onlyOwner {
+        cap = newCap;
+    }
+}`,
+  gno:`// Code generated by smelt (Solidity -> Gno).
+package ownedvault
+
+var (
+	owner       address
+	tag         string
+	cap         U256
+	deployer    address
+	initialized bool
+)
+
+func init(cur realm) { deployer = cur.Previous().Address() }
+
+// Init chains Owned() -> Tagged("vault-v1") -> OwnedVault(c)
+func Init(cur realm, c U256) {
+	Require(cur.Previous().Address() == deployer, "only deployer")
+	Require(!initialized, "already initialized")
+	initialized = true
+	owner = cur.Previous().Address()
+	tag = "vault-v1"
+	cap = c
+}
+
+func SetCap(cur realm, newCap U256) {
+	Require((cur.Previous().Address() == owner), "Owned: not owner")
+	cap = newCap
+}`
+ }
+};
+
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function hl(line,kind){
   let s=esc(line);
   if(/^\s*\/\//.test(line))return `<span class="c">${s}</span>`;
   s=s.replace(/("[^"]*")/g,'<span class="st">$1</span>');
-  const kw=kind==='sol'?/\b(pragma|solidity|contract|uint64|public|event|address|indexed|function|external|emit|require|view|returns|return)\b/g
-                       :/\b(package|import|var|uint64|func|realm|cur|if|panic|return)\b/g;
+  const kw=kind==='sol'?/\b(pragma|solidity|abstract|contract|is|uint64|uint256|uint8|string|memory|calldata|public|constant|event|error|address|indexed|mapping|modifier|constructor|function|external|payable|assembly|emit|require|revert|view|returns|return|for|if|let)\b/g
+                       :/\b(package|import|var|uint64|int64|string|address|bool|func|realm|cur|if|for|panic|return|true|false)\b/g;
   s=s.replace(kw,`<span class="${kind==='sol'?'k':'kg'}">$1</span>`);
   s=s.replace(/\b(\d+)\b/g,'<span class="n">$1</span>');
   return s;
 }
-const solL=SOL.split('\n'),gnoL=GNO.split('\n');
-$('#solcode').innerHTML=solL.map((l,i)=>`<div data-i="${i}"><span class="ln">${i+1}</span>${hl(l,'sol')}</div>`).join('');
-const gpre=$('#gnocode');
-gpre.innerHTML=gnoL.map((l,i)=>`<div data-i="${i}"><span class="ln">${i+1}</span><span class="g"></span></div>`).join('');
 const SCR='!<>-_\\/[]{}—=+*^?#01';
-function scramble(el,html,plain,dur=380){
+function scramble(el,html,plain,dur=220){
   return new Promise(res=>{
     const start=performance.now();
-    (function step(n){
+    (function step(){
       const p=Math.min(1,Math.max(0,(performance.now()-start)/dur));
       const k=Math.floor(plain.length*p);
       if(p<1){
         let s='';for(let i=k;i<plain.length;i++)s+=plain[i]===' '||plain[i]==='\t'?plain[i]:SCR[(Math.random()*SCR.length)|0];
         el.innerHTML=esc(plain.slice(0,k))+`<span style="color:var(--sol)">${esc(s)}</span>`;requestAnimationFrame(step);
       }else{el.innerHTML=html;res()}
-    })(start);
+    })();
   });
 }
-let ran=false;
-async function transpile(){
-  if(ran)return;ran=true;
-  const bl=$('#beamL'),br=$('#beamR');const pre=$('#solcode');
-  const lineH=pre.children[0].getBoundingClientRect().height,top0=pre.offsetTop+16;
-  $('#gstat').textContent='emitting…';
-  // scan solidity
+let activeKey='counter',runSeq=0,startedOnce=false;
+async function loadPreset(key,animate){
+  activeKey=key;
+  const seq=++runSeq, P=PRESETS[key];
+  document.querySelectorAll('.pg-tab').forEach(b=>b.classList.toggle('on',b.dataset.k===key));
+  $('#pgtitle').textContent=P.title;
+  $('#solhdr').textContent=P.solHdr;
+  $('#solver').textContent=P.solVer;
+  $('#gnohdr').textContent=P.gnoHdr;
+  $('#midcmd').textContent=P.cmd;
+  $('#pgmeta').innerHTML=P.meta;
+  $('#pglive').href=P.live;
+  $('#pglive').textContent=P.liveLabel;
+
+  const solL=P.sol.split('\n'), gnoL=P.gno.split('\n');
+  const pre=$('#solcode'), gpre=$('#gnocode');
+  pre.innerHTML=solL.map((l,i)=>`<div data-i="${i}"><span class="ln">${i+1}</span>${hl(l,'sol')}</div>`).join('');
+
+  if(!animate||reduce){
+    gpre.innerHTML=gnoL.map((l,i)=>`<div data-i="${i}"><span class="ln">${i+1}</span><span class="g">${hl(l,'gno')}</span></div>`).join('');
+    $('#gstat').innerHTML=`<span style="color:var(--gno-hot)">${P.stat}</span>`;
+    return;
+  }
+
+  gpre.innerHTML=gnoL.map((l,i)=>`<div data-i="${i}"><span class="ln">${i+1}</span><span class="g"></span></div>`).join('');
+  const bl=$('#beamL'), br=$('#beamR');
+  const lineH=pre.children[0].getBoundingClientRect().height||21, top0=pre.offsetTop+16;
+  $('#gstat').textContent='refining…';
   bl.style.opacity=1;
-  for(let i=0;i<solL.length;i++){bl.style.top=(top0+i*lineH)+'px';pre.children[i].classList.add('hl');await sleep(28);pre.children[i].classList.remove('hl')}
-  bl.style.opacity=0;br.style.opacity=1;
+  for(let i=0;i<solL.length;i++){
+    if(seq!==runSeq){bl.style.opacity=0;return}
+    bl.style.top=(top0+i*lineH)+'px';pre.children[i].classList.add('hl');await sleep(16);pre.children[i].classList.remove('hl');
+  }
+  bl.style.opacity=0; br.style.opacity=1;
   const gk=gpre.children;
   for(let i=0;i<gnoL.length;i++){
+    if(seq!==runSeq){br.style.opacity=0;return}
     br.style.top=(top0+i*lineH)+'px';gk[i].classList.add('hl');
-    await scramble(gk[i].querySelector('.g'),hl(gnoL[i],'gno'),gnoL[i],gnoL[i].length?160:10);
+    await scramble(gk[i].querySelector('.g'),hl(gnoL[i],'gno'),gnoL[i],gnoL[i].length?90:8);
     gk[i].classList.remove('hl');
   }
   br.style.opacity=0;
-  $('#gstat').innerHTML='<span style="color:var(--gno-hot)">✓ deterministic · sha256 8f1c…e2a0</span>';
+  $('#gstat').innerHTML=`<span style="color:var(--gno-hot)">${P.stat}</span>`;
 }
-new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&transpile()),{threshold:.4}).observe($('#split'));
+loadPreset('counter',false);
+document.querySelectorAll('.pg-tab').forEach(b=>b.addEventListener('click',()=>loadPreset(b.dataset.k,true)));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!startedOnce){startedOnce=true;loadPreset(activeKey,true)}}),{threshold:.3}).observe($('#split'));
 
 /* ---------------- passes progress ---------------- */
 new IntersectionObserver(es=>es.forEach(async e=>{
@@ -589,18 +879,18 @@ new IntersectionObserver(es=>es.forEach(async e=>{
 
 /* ---------------- SOURCE ---------------- */
 (()=>{
-const GH='https://github.com/gnofy-xyz/gnofy',API='https://api.github.com/repos/gnofy-xyz/gnofy';
+const GH='https://github.com/aber-dev-crypto/smelt',API='https://api.github.com/repos/aber-dev-crypto/smelt';
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ago=t=>{const m=Math.max(0,(Date.now()-new Date(t))/6e4);return m<60?Math.round(m)+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
 const L=[
  '<span class="p">$</span> git clone '+GH,
- '<span class="p">$</span> cd gnofy &amp;&amp; go test ./...',
+ '<span class="p">$</span> cd smelt &amp;&amp; go test ./...',
  '<span class="ok">ok</span>   internal/passes',
  '<span class="ok">ok</span>   internal/codegen/gno',
  '<span class="ok">ok</span>   internal/pipeline',
  '<span class="ok">ok</span>   internal/verify       <span class="c">// GnoVM flows</span>',
  '',
- '<span class="p">$</span> gh repo view gnofy-xyz/gnofy',
+ '<span class="p">$</span> gh repo view aber-dev-crypto/smelt',
 ];
 let live=['<span class="c">fetching repo metadata…</span>'];
 fetch(API).then(r=>r.ok?r.json():Promise.reject()).then(async d=>{
@@ -624,7 +914,7 @@ $('#copyclone').onclick=async ev=>{const b=ev.currentTarget;try{await navigator.
 /* ---------------- OS detect ---------------- */
 const ua=navigator.userAgent.toLowerCase();const me=ua.includes('win')?'win':ua.includes('mac')?'mac':'linux';
 document.querySelector(`[data-os="${me}"]`).classList.add('me');
-if(me==='win'){$('#inst').textContent='irm https://gnofy.xyz/install.ps1 | iex';}
+if(me==='win'){$('#inst').textContent='irm https://smeltcli.xyz/install.ps1 | iex';}
 </script>
 </body>
 </html>

@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/gnofy-xyz/gnofy/internal/frontend/solc"
+	"github.com/aber-dev-crypto/smelt/internal/frontend/solc"
 )
 
 func TestFoundryRemappingsAndCompile(t *testing.T) {

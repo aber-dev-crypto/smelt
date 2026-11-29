@@ -1,7 +1,7 @@
 package passes
 
 import (
-	"github.com/gnofy-xyz/gnofy/internal/ir"
+	"github.com/aber-dev-crypto/smelt/internal/ir"
 )
 
 // CrossingPass determina qué funciones son puntos de entrada crossing (`cur realm`)

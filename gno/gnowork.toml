@@ -1,0 +1,8 @@
+gno = "0.9"
+
+use (
+	./p/solrt
+	./r/portbook
+	./r/disperse
+	./r/demo_grc20
+)
