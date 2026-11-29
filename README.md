@@ -1,18 +1,20 @@
 <p align="center">
-  <img src="web/wwwroot/og.png" alt="Smelt — Refine Solidity into native Gno" width="760">
+  <a href="https://www.loom.com/share/82fe19c6c9694400bde94379bc867e42">
+    <img src="web/wwwroot/og.png" alt="Smelt — Refine Solidity into native Gno (Watch Demo Video)" width="760">
+  </a>
 </p>
 
 # Smelt
 
 **Refine Solidity into native Gno.**
 
-`smelt` compiles Solidity `0.8.x` contracts into native [gno.land](https://gno.land) realms and packages — and ships with an on-chain pure-Gno runtime (`solrt`), an interactive on-chain **PortBook** migration registry, and live transpiled showcase realms running on the **Gno.land Onyx Testnet (`onyx-1`)**.
+`smelt` compiles Solidity `0.8.x` contracts into native [gno.land](https://gno.land) realms and packages — and ships with a **live in-browser WASM compiler (`solc-js` + `smelt.wasm`)**, an on-chain pure-Gno runtime (`solrt`), an interactive on-chain **PortBook** migration registry, and live transpiled showcase realms running on the **Gno.land Onyx Testnet (`onyx-1`)**.
 
 No emulated EVM, no bytecode wrapper — plain, readable Gno (Go 1.17 + Gno v1.8 stdlib) that you can audit, test with `gno test`, and compose on-chain. Same input → same output, byte for byte.
 
 > *Smelt is an independent community-built developer tool and on-chain suite for Gno.land. It is not officially affiliated with or endorsed by Gno.land.*
 
-Website: **[smeltcli.xyz](https://smeltcli.xyz)** · Repo: **[github.com/aber-dev-crypto/smelt](https://github.com/aber-dev-crypto/smelt)**
+**Live WASM Playground:** [smeltcli.xyz](https://smeltcli.xyz) · **Demo Video (1:29):** [Watch on Loom ↗](https://www.loom.com/share/82fe19c6c9694400bde94379bc867e42) · **Repo:** [github.com/aber-dev-crypto/smelt](https://github.com/aber-dev-crypto/smelt)
 
 ---
 
