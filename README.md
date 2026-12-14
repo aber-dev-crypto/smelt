@@ -18,12 +18,20 @@ No emulated EVM, no bytecode wrapper — plain, readable Gno (Go 1.17 + Gno v1.8
 
 ---
 
-## Live on Gno.land Onyx Testnet (`onyx-1`)
+## Live on Gno.land Mainnet (`gnoland-1`)
 
-All four Gno components are deployed and interactive right now in `gnoweb` (connect **Adena Wallet** on Onyx to vote, register ports, claim from the faucet, or batch-send `ugnot`):
+The Gno components are deployed on **Gno.land mainnet** and interactive in `gnoweb` (connect **Adena Wallet** to vote, register ports, claim from the faucet, or batch-send `ugnot`):
 
 | Component | Package / Realm Path | Live `gnoweb` Link | Description |
 | :--- | :--- | :--- | :--- |
+| **PortBook (Core Realm)** | `gno.land/r/nym-smelt001/portbook` | [Open PortBook ↗](https://gno.land/r/nym-smelt001/portbook) | On-chain Solidity → Gno migration registry & community port request/vote board with 1-click Adena `txlink`s |
+| **Shared Runtime (`solrt`)** | `gno.land/p/nym-smelt001/solrt` | [Inspect `solrt` ↗](https://gno.land/p/nym-smelt001/solrt) | Reusable pure-Gno EVM runtime (`U256`, 512-bit `MulDiv`, exact-width checked math, AVL `OrderedMap`, ERC-20 adapter) |
+| **BatchDisperse (Transpiled)** | `gno.land/r/nym-smelt001/disperse` | [Try Disperse ↗](https://gno.land/r/nym-smelt001/disperse) | Atomic multi-recipient `ugnot` sender transpiled from `BatchDisperse.sol` and importing on-chain `p/nym-smelt001/solrt` (*pending [GPAS](https://gpas.gno.land/?path=gno.land/r/nym-smelt001/disperse) approval on mainnet*) |
+| **Demo GRC-20 (`$SMLT`)** | `gno.land/r/nym-smelt001/demo_grc20` | [Try `$SMLT` Faucet ↗](https://gno.land/r/nym-smelt001/demo_grc20) | `SimpleERC20.sol` transpiled via `--idiomatic` to native `p/nt/grc20/v0` + `p/nt/ownable/v0` with a 1-click demo Faucet |
+
+The same suite also runs on the Onyx testnet (`onyx-1`): [PortBook on Onyx ↗](https://onyx.testnets.gno.land/r/nym-smelt001/portbook).
+
+--- | :--- | :--- | :--- |
 | **PortBook (Core Realm)** | `gno.land/r/nym-smelt001/portbook` | [Open PortBook ↗](https://onyx.testnets.gno.land/r/nym-smelt001/portbook) | On-chain Solidity → Gno migration registry & community port request/vote board with 1-click Adena `txlink`s |
 | **Shared Runtime (`solrt`)** | `gno.land/p/nym-smelt001/solrt` | [Inspect `solrt` ↗](https://onyx.testnets.gno.land/p/nym-smelt001/solrt) | Reusable pure-Gno EVM runtime (`U256`, 512-bit `MulDiv`, exact-width checked math, AVL `OrderedMap`, ERC-20 adapter) |
 | **BatchDisperse (Transpiled)** | `gno.land/r/nym-smelt001/disperse` | [Try Disperse ↗](https://onyx.testnets.gno.land/r/nym-smelt001/disperse) | Atomic multi-recipient `ugnot` sender transpiled from `BatchDisperse.sol` and importing on-chain `p/nym-smelt001/solrt` |
@@ -93,7 +101,7 @@ smelt convert ./testdata/contracts/Counter.sol -o ./out/counter
 # Idiomatic gno.land mode: ERC-20 -> native GRC-20 + Ownable, live Markdown Render()
 smelt convert --idiomatic ./testdata/contracts/SimpleERC20.sol -o ./out/erc20
 
-# Link against the live shared on-chain solrt package on Onyx instead of embedding solrt_gen.gno
+# Link against the live shared on-chain solrt package instead of embedding solrt_gen.gno
 smelt convert ./testdata/contracts/Counter.sol -o ./out/counter \
   --runtime-import=gno.land/p/nym-smelt001/solrt
 
@@ -175,7 +183,7 @@ Don't trust a transpiler blindly — read it:
 - `gno/p/solrt/` — Pure-Gno runtime (`U256`, `MulDiv`, exact-width checked math, `OrderedMap`, `ERC20Token` adapter) deployed at `gno.land/p/nym-smelt001/solrt`.
 - `gno/r/portbook/` — On-chain Migration Registry & Community Port Board deployed at `gno.land/r/nym-smelt001/portbook`.
 - `gno/r/disperse/` — Transpiled atomic batch-sender importing on-chain `solrt`, deployed at `gno.land/r/nym-smelt001/disperse`.
-- `gno/r/demo_grc20/` — Idiomatic ERC-20 → GRC-20 showcase with testnet Faucet, deployed at `gno.land/r/nym-smelt001/demo_grc20`.
+- `gno/r/demo_grc20/` — Idiomatic ERC-20 → GRC-20 showcase with demo Faucet, deployed at `gno.land/r/nym-smelt001/demo_grc20`.
 - `internal/frontend/solc/` — `solc`/`solcjs` standard-json runner, Foundry remappings, built-in library shims, typed AST.
 - `internal/analyzer/` — Migrability scanner, standard detection, CLI/JSON reports.
 - `internal/ir/` & `internal/passes/` — IR lowering and deterministic passes (`c3flatten`, `modifiers`, `crossing`, `naming`, `standards`).
@@ -183,6 +191,8 @@ Don't trust a transpiler blindly — read it:
 - `internal/ai/` — Optional surgical hole resolver & `smelt.lock` (off unless `--ai=assist`).
 - `testdata/` — Contract corpus and 7 full behavioral lifecycle suites executed on real GnoVM `v1.8.0`.
 - `scripts/deploy-onyx.sh` — Idempotent Onyx testnet deployment & PortBook seeding script.
+- `scripts/deploy-mainnet.sh` — Idempotent, GPAS-aware mainnet deployment & PortBook seeding script.
+- `scripts/check-mainnet.sh` — Read-only GPAS / on-chain / gnoweb status of the mainnet packages.
 
 Run the full Go + Gno test suites:
 

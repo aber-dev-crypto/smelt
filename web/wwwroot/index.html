@@ -99,7 +99,7 @@ section{position:relative;padding:120px 0;border-top:1px solid var(--faint)}
 .h small{display:block;font-size:12px;color:var(--gno);letter-spacing:.2em;margin-bottom:12px;text-shadow:none}
 .sub{max-width:62ch;color:var(--dim)}
 
-/* ---------- live onyx deployments ---------- */
+/* ---------- live mainnet deployments ---------- */
 .onyx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
 .onyx-card{display:block;text-decoration:none;border:1px solid var(--faint);background:var(--bg2);padding:20px 18px;position:relative;transition:border-color .15s,box-shadow .15s}
 .onyx-card:hover{border-color:var(--gno-hot);box-shadow:0 0 0 1px var(--gno-hot),0 0 36px rgba(143,245,210,.16)}
@@ -282,7 +282,7 @@ header.bar .ghl i{font-style:normal;color:var(--dim)}header.bar .ghl:hover i{col
 <main id="app" class="flicker" style="visibility:hidden">
 <header class="bar">
   <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,.5 4,14.5 16,14.5" fill="#a892f4"/><polygon points="16,.5 28,14.5 16,14.5" fill="#6f58c9"/><rect x="2" y="15.5" width="28" height="1.6" fill="#8ff5d2"/><rect x="8" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="18" width="3" height="3" fill="#60ab96"/><rect x="16" y="18" width="3" height="3" fill="#8ff5d2"/><rect x="20" y="18" width="3" height="3" fill="#60ab96"/><rect x="10" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="14" y="22" width="3" height="3" fill="#60ab96"/><rect x="18" y="22" width="3" height="3" fill="#8ff5d2"/><rect x="12" y="26" width="3" height="3" fill="#60ab96"/><rect x="16" y="26" width="3" height="3" fill="#8ff5d2"/><rect x="14.5" y="29" width="3" height="3" fill="#60ab96"/></svg><b>smelt</b> :: tty0 :: <span id="clock">--:--:--</span> <span class="blink">█</span></div>
-  <div class="right"><nav><a href="#onyx">[00] onyx live</a><a href="#transpile">[01] playground</a><a href="#pipeline">[02] pipeline</a><a href="#cli">[03] cli</a><a href="#source">[04] source</a><a href="#download">[05] download</a></nav><a class="ghl" href="https://github.com/aber-dev-crypto/smelt" target="_blank" rel="noopener">github <i id="ghstars"></i>↗</a></div>
+  <div class="right"><nav><a href="#onyx">[00] mainnet live</a><a href="#transpile">[01] playground</a><a href="#pipeline">[02] pipeline</a><a href="#cli">[03] cli</a><a href="#source">[04] source</a><a href="#download">[05] download</a></nav><a class="ghl" href="https://github.com/aber-dev-crypto/smelt" target="_blank" rel="noopener">github <i id="ghstars"></i>↗</a></div>
 </header>
 
 <section id="hero" style="border:0;padding:0">
@@ -290,13 +290,13 @@ header.bar .ghl i{font-style:normal;color:var(--dim)}header.bar .ghl:hover i{col
   <div class="scroll-hint">MOUSE → perturb the AST<br>CLICK → re-transpile<br>SCROLL ↓</div>
   <div class="hero-ui">
     <div>
-      <span class="tag">deterministic transpiler · v0.5 · live on onyx-1</span>
+      <span class="tag">deterministic transpiler · v0.5 · live on gno.land mainnet</span>
       <p class="lede">Refine your <span class="sol">Solidity</span> contracts into <span class="gno">native gno.land realms</span>. No emulated EVM. Same input → same output, byte for byte.</p>
     </div>
     <div class="install">
       <code id="inst">curl -sSfL https://smeltcli.xyz/install.sh | sh</code>
       <div class="btns">
-        <a class="btn primary" href="https://onyx.testnets.gno.land/r/nym-smelt001/portbook" target="_blank" rel="noopener">● open portbook (onyx) ↗</a>
+        <a class="btn primary" href="https://gno.land/r/nym-smelt001/portbook" target="_blank" rel="noopener">● open portbook (mainnet) ↗</a>
         <a class="btn" href="#transpile">live wasm</a>
         <a class="btn" href="https://www.loom.com/share/82fe19c6c9694400bde94379bc867e42" target="_blank" rel="noopener">▶ demo video ↗</a>
         <button class="btn" id="copy">copy</button>
@@ -309,35 +309,35 @@ header.bar .ghl i{font-style:normal;color:var(--dim)}header.bar .ghl:hover i{col
 
 <section id="onyx">
   <div class="wrap">
-    <h2 class="h"><small>[00] // live on gno.land testnet</small>Running on Onyx (onyx-1).</h2>
+    <h2 class="h"><small>[00] // live on gno.land mainnet</small>Running on Gno.land mainnet (gnoland-1).</h2>
     <p class="sub">Don't take a CLI's word for it — interact with Smelt's shared on-chain runtime, migration registry, and transpiled Solidity realms live in <span style="color:var(--gno-hot)">gnoweb</span> using <span style="color:var(--sol)">Adena Wallet</span>.</p>
     <div class="onyx-grid">
-      <a class="onyx-card" href="https://onyx.testnets.gno.land/r/nym-smelt001/portbook" target="_blank" rel="noopener">
-        <div class="top"><span>core realm · registry &amp; votes</span><span class="live">live on onyx-1</span></div>
+      <a class="onyx-card" href="https://gno.land/r/nym-smelt001/portbook" target="_blank" rel="noopener">
+        <div class="top"><span>core realm · registry &amp; votes</span><span class="live">live on mainnet</span></div>
         <h3>Smelt PortBook</h3>
         <span class="path">gno.land/r/nym-smelt001/portbook</span>
         <p>On-chain directory of Solidity → Gno migrations with SHA-256 provenance, analyzer scores, and a community request &amp; voting board with 1-click Adena txlinks.</p>
         <span class="go">open in gnoweb ↗</span>
       </a>
-      <a class="onyx-card" href="https://onyx.testnets.gno.land/p/nym-smelt001/solrt" target="_blank" rel="noopener">
-        <div class="top"><span>shared pure package · runtime</span><span class="live">live on onyx-1</span></div>
+      <a class="onyx-card" href="https://gno.land/p/nym-smelt001/solrt" target="_blank" rel="noopener">
+        <div class="top"><span>shared pure package · runtime</span><span class="live">live on mainnet</span></div>
         <h3>solrt — Pure-Gno EVM Runtime</h3>
         <span class="path">gno.land/p/nym-smelt001/solrt</span>
         <p>Reusable on-chain package providing 256-bit checked <code>U256</code>, 512-bit <code>MulDiv</code>, exact-width signed/unsigned overflow guards, AVL <code>OrderedMap</code>, and ERC-20 adapters.</p>
         <span class="go">inspect package ↗</span>
       </a>
       <a class="onyx-card" href="https://onyx.testnets.gno.land/r/nym-smelt001/disperse" target="_blank" rel="noopener">
-        <div class="top"><span>transpiled utility · imports solrt</span><span class="live">live on onyx-1</span></div>
+        <div class="top"><span>transpiled utility · imports solrt</span><span class="live">mainnet: gpas review · live on onyx-1</span></div>
         <h3>BatchDisperse</h3>
         <span class="path">gno.land/r/nym-smelt001/disperse</span>
         <p>Atomic multi-recipient <code>ugnot</code> batch sender refined from <code>BatchDisperse.sol</code> and linked directly to the shared on-chain <code>p/nym-smelt001/solrt</code> package.</p>
         <span class="go">try disperse in gnoweb ↗</span>
       </a>
-      <a class="onyx-card" href="https://onyx.testnets.gno.land/r/nym-smelt001/demo_grc20" target="_blank" rel="noopener">
-        <div class="top"><span>idiomatic --idiomatic · grc-20</span><span class="live">live on onyx-1</span></div>
+      <a class="onyx-card" href="https://gno.land/r/nym-smelt001/demo_grc20" target="_blank" rel="noopener">
+        <div class="top"><span>idiomatic --idiomatic · grc-20</span><span class="live">live on mainnet</span></div>
         <h3>Demo GRC-20 ($SMLT) + Faucet</h3>
         <span class="path">gno.land/r/nym-smelt001/demo_grc20</span>
-        <p><code>SimpleERC20.sol</code> compiled idiomatically to native <code>p/nt/grc20/v0</code> + <code>p/nt/ownable/v0</code> (zero runtime overhead) with a 1-click testnet Faucet.</p>
+        <p><code>SimpleERC20.sol</code> compiled idiomatically to native <code>p/nt/grc20/v0</code> + <code>p/nt/ownable/v0</code> (zero runtime overhead) with a 1-click demo Faucet.</p>
         <span class="go">claim 1,000 $SMLT ↗</span>
       </a>
     </div>
@@ -362,7 +362,7 @@ header.bar .ghl i{font-style:normal;color:var(--dim)}header.bar .ghl:hover i{col
       </div>
       <div class="pg-run-wrap">
         <button class="pg-run" id="runWasm">▶ smelt (live wasm)</button>
-        <a class="pg-live" id="pglive" href="https://onyx.testnets.gno.land/r/nym-smelt001/portbook" target="_blank" rel="noopener">open portbook (onyx) ↗</a>
+        <a class="pg-live" id="pglive" href="https://gno.land/r/nym-smelt001/portbook" target="_blank" rel="noopener">open portbook (mainnet) ↗</a>
       </div>
     </div>
     <div class="pg-bar">
@@ -426,12 +426,12 @@ deterministic · zero network calls ✓</pre></div>
       <div class="cmd"><div class="top">smelt verify <span>./out/simpleerc20</span></div><pre>=== RUN   TestSimpleERC20IdiomaticGRC20Flow
 --- PASS: TestSimpleERC20IdiomaticGRC20Flow (0.01s)
 ok      gno.land/r/nym-smelt001/demo_grc20  1.56s</pre></div>
-      <div class="cmd"><div class="top">smelt deploy <span>./gno/r/portbook --network onyx</span></div><pre>smelt deploy (onyx / onyx-1)
+      <div class="cmd"><div class="top">smelt deploy <span>./gno/r/portbook --network mainnet</span></div><pre>smelt deploy (mainnet / gnoland-1)
   pkgpath : gno.land/r/nym-smelt001/portbook
-  gnoweb  : https://onyx.testnets.gno.land/r/nym-smelt001/portbook
+  gnoweb  : https://gno.land/r/nym-smelt001/portbook
 
 gnokey maketx addpkg -pkgpath gno.land/r/nym-smelt001/portbook \
-  -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 \
+  -chainid gnoland-1 -remote https://rpc.gno.land:443 \
   -broadcast=true smelt-deployer</pre></div>
     </div>
   </div>
@@ -601,7 +601,7 @@ $('#tk').innerHTML=tk+'   ///   '+tk+'   ///   ';
 const PRESETS={
  counter:{
   file:'Counter.sol', idiomatic:false,
-  live:'https://onyx.testnets.gno.land/r/nym-smelt001/portbook', liveLabel:'open portbook (onyx) ↗',
+  live:'https://gno.land/r/nym-smelt001/portbook', liveLabel:'open portbook (mainnet) ↗',
   sol:`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
@@ -653,7 +653,7 @@ func Count() uint64 { return count }
  },
  grc20:{
   file:'SimpleERC20.sol', idiomatic:true,
-  live:'https://onyx.testnets.gno.land/r/nym-smelt001/demo_grc20', liveLabel:'claim $SMLT on onyx ↗',
+  live:'https://gno.land/r/nym-smelt001/demo_grc20', liveLabel:'claim $SMLT on mainnet ↗',
   sol:`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
@@ -723,7 +723,7 @@ contract SimpleERC20 {
  },
  vault:{
   file:'OwnedVault.sol', idiomatic:true,
-  live:'https://onyx.testnets.gno.land/p/nym-smelt001/solrt', liveLabel:'inspect solrt on onyx ↗',
+  live:'https://gno.land/p/nym-smelt001/solrt', liveLabel:'inspect solrt on mainnet ↗',
   sol:`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
@@ -762,7 +762,7 @@ contract OwnedVault is Owned, Tagged {
  },
  defi:{
   file:'DeFiVault.sol', idiomatic:false,
-  live:'https://onyx.testnets.gno.land/p/nym-smelt001/solrt', liveLabel:'inspect solrt on onyx ↗',
+  live:'https://gno.land/p/nym-smelt001/solrt', liveLabel:'inspect solrt on mainnet ↗',
   sol:`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 

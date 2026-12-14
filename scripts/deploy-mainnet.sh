@@ -23,15 +23,19 @@ ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 # Min gas price on mainnet is 1ugnot per 1000 gas; fees below leave ~3x margin.
 # gnokey simulates every tx before broadcasting, so a failing tx costs nothing.
-CALL_GAS_WANTED="30000000"
-CALL_GAS_FEE="100000ugnot"
-ADDPKG_GAS_WANTED="150000000"
-ADDPKG_GAS_FEE="500000ugnot"
+CALL_GAS_WANTED="80000000"
+CALL_GAS_FEE="250000ugnot"
+ADDPKG_GAS_WANTED="250000000"
+ADDPKG_GAS_FEE="750000ugnot"
 ADDPKG_MAX_DEPOSIT="10000000ugnot"   # storage deposit cap per package (100ugnot/byte)
 CALL_MAX_DEPOSIT="2000000ugnot"
 
 q() { "$GNOKEY" query "$@" -remote "$REMOTE" 2>/dev/null; }
 pkg_exists() { q vm/qfile -data "$1" | grep -q "gnomod.toml"; }
+# Mainnet parks every new package until GPAS (https://gpas.gno.land) approves it,
+# so a submitted package is "inert" for a while: treat it as already deployed.
+GPAS="https://gpas.gno.land"
+gpas_status() { curl -sL -m 20 "${GPAS}/?path=$1" | grep -A3 -F ">$1<" | grep -oE '(passed[^<]*|in review queue|rejected[^<]*|failed[^<]*)' | head -1 || true; }
 
 if [ ! -x "$GNOKEY" ]; then
     echo "ERROR: gnokey not found (checked PATH and ~/go/bin/gnokey)" >&2
@@ -72,6 +76,11 @@ call() { # call <func> [args...]
 addpkg() { # addpkg <pkgpath> <dir>
     if pkg_exists "$1"; then
         echo "      -> already deployed; skipping."
+        return
+    fi
+    local st; st="$(gpas_status "$1")"
+    if [ -n "$st" ]; then
+        echo "      -> already submitted, GPAS status: $st; skipping."
         return
     fi
     "$GNOKEY" maketx addpkg \
@@ -124,34 +133,43 @@ addpkg "gno.land/r/${NAMESPACE}/demo_grc20" "${ROOT_DIR}/gno/r/demo_grc20"
 
 echo ""
 echo "[6/6] Seeding PortBook with live deployments and initial port requests ..."
-if q vm/qeval -data "gno.land/r/${NAMESPACE}/portbook.Stats()" | head -2 | grep -q "(0 uint64)"; then
-    call RegisterPort \
+STATS="$(q vm/qeval -data "gno.land/r/${NAMESPACE}/portbook.Stats()" || true)"
+if [ -z "$STATS" ]; then
+    echo "      -> PortBook is not live yet (GPAS: $(gpas_status "gno.land/r/${NAMESPACE}/portbook"))."
+    echo "         Re-run this script once it is enabled to seed it."
+else
+    # Stats() -> (ports, requests, ...): seed only the entries still missing,
+    # so a run interrupted halfway can simply be re-run.
+    read -r PORTS REQS < <(echo "$STATS" | grep -oE '\([0-9]+ uint64\)' | tr -dc '0-9 \n' | awk '{print $1}' | head -2 | tr '\n' ' '; echo) || true
+    PORTS="${PORTS:-0}"; REQS="${REQS:-0}"
+    echo "      -> PortBook has $PORTS ports and $REQS requests."
+
+    [ "$PORTS" -lt 1 ] && call RegisterPort \
         "BatchDisperse" "Utility" \
         "https://github.com/aber-dev-crypto/smelt/blob/main/testdata/contracts/BatchDisperse.sol" \
         "7de85c322b00382df617472cd92dbc25f5b05849af8a3bb38db504a9186ad17f" \
         "gno.land/r/${NAMESPACE}/disperse" "ai-assisted" "5" "5" "2" "0" \
         "Atomic multi-recipient ugnot sender transpiled from BatchDisperse.sol and importing shared p/${NAMESPACE}/solrt."
 
-    call RegisterPort \
+    [ "$PORTS" -lt 2 ] && call RegisterPort \
         "SimpleERC20 (Native GRC-20)" "Token" \
         "https://github.com/aber-dev-crypto/smelt/blob/main/testdata/contracts/SimpleERC20.sol" \
         "3d7d00ba75894bb05929d2297e5e3606c1f42d84478a91ac78e06cc872ef0775" \
         "gno.land/r/${NAMESPACE}/demo_grc20" "idiomatic" "7" "7" "1" "0" \
         "ERC-20 transpiled idiomatically to native p/nt/grc20/v0 + p/nt/ownable/v0 with a demo Faucet."
 
-    call RequestPort "WETH9" "DeFi" \
+    [ "$REQS" -lt 1 ] && call RequestPort "WETH9" "DeFi" \
         "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2" \
         "Canonical wrapped native token pattern for DeFi realms."
 
-    call RequestPort "Multicall3" "Utility" \
+    [ "$REQS" -lt 2 ] && call RequestPort "Multicall3" "Utility" \
         "https://github.com/mds1/multicall" \
         "Aggregate read/write calls into a single Gno realm helper."
 
-    call RequestPort "UniswapV2Pair" "DeFi" \
+    [ "$REQS" -lt 3 ] && call RequestPort "UniswapV2Pair" "DeFi" \
         "https://github.com/Uniswap/v2-core/blob/master/contracts/UniswapV2Pair.sol" \
         "Constant-product AMM pair using solrt.U256 and MulDiv."
-else
-    echo "      -> PortBook already has entries; skipping seed."
+    true
 fi
 
 echo ""
