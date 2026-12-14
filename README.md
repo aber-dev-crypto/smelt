@@ -125,7 +125,7 @@ If you want to resolve isolated holes (like inline `assembly` blocks) using your
 
 ```sh
 # Local server (e.g. Ollama)
-smelt convert ./example-sol/cryptobatch.disperse.sol -o ./out/disperse \
+smelt convert ./testdata/contracts/BatchDisperse.sol -o ./out/disperse \
   --ai=assist \
   --ai-endpoint=http://localhost:11434/v1 \
   --ai-model=qwen2.5-coder:7b
@@ -135,7 +135,7 @@ export SMELT_AI_ENDPOINT="https://your-llm.example.com/v1"
 export SMELT_AI_MODEL="your-model-name"
 export SMELT_AI_API_KEY="your-api-key"
 
-smelt convert ./example-sol/cryptobatch.disperse.sol -o ./out/disperse --ai=assist
+smelt convert ./testdata/contracts/BatchDisperse.sol -o ./out/disperse --ai=assist
 ```
 
 How `--ai=assist` stays predictable and auditable:

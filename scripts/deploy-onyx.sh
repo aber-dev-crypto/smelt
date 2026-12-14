@@ -132,7 +132,7 @@ echo "[6/6] Seeding PortBook with live deployments and initial community port re
     -func "RegisterPort" \
     -args "BatchDisperse" \
     -args "Utility" \
-    -args "https://github.com/aber-dev-crypto/smelt/blob/main/example-sol/cryptobatch.disperse.sol" \
+    -args "https://github.com/aber-dev-crypto/smelt/blob/main/testdata/contracts/BatchDisperse.sol" \
     -args "7de85c322b00382df617472cd92dbc25f5b05849af8a3bb38db504a9186ad17f" \
     -args "gno.land/r/${NAMESPACE}/disperse" \
     -args "ai-assisted" \

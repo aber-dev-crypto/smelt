@@ -37,7 +37,7 @@ func TestPortBookFullLifecycle(cur realm, t *testing.T) {
 		cross(cur),
 		"BatchDisperse",
 		"Utility",
-		"https://github.com/aber-dev-crypto/smelt/blob/main/example-sol/cryptobatch.disperse.sol",
+		"https://github.com/aber-dev-crypto/smelt/blob/main/testdata/contracts/BatchDisperse.sol",
 		"sha256:disperse001",
 		"gno.land/r/nym-smelt001/disperse",
 		"ai-assisted",
